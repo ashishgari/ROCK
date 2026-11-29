@@ -89,10 +89,14 @@ ctx.strokeStyle="#111";
 ctx.lineWidth=3;
 ctx.beginPath();
 
-ctx.moveTo(headX+(-15+turnFace*11)*(1-turnFace*0.25),headY+bounce-jump+(reaction===2?5:0)-(scared?20:14));
+ctx.moveTo(headX+
+           (-15+turnFace*11)*(1-turnFace*0.25),headY+bounce-jump+(reaction===2?5:0)-(scared?20:14));
 ctx.lineTo(headX+(-3+turnFace*11)*(1-turnFace*0.25),headY+bounce-jump+(reaction===2?5:0)-9);
+    
+    if(turnFace<0.5){  
 ctx.moveTo(headX+(15-turnFace*15)*(1-turnFace*0.25),headY+bounce-jump+(reaction===2?5:0)-(scared?20:14));
 ctx.lineTo(headX+(3-turnFace*15)*(1-turnFace*0.25),headY+bounce-jump+(reaction===2?5:0)-9);
+    }
 ctx.stroke();
     
     
@@ -118,15 +122,15 @@ ctx.fill();
 if(turnFace>0.5){
 ctx.fillStyle="#111";
 ctx.beginPath();
-ctx.arc(headX+14,headY+bounce-jump+3,2,0,Math.PI*2);
+ctx.arc(headX+11,headY+bounce-jump+3,2,0,Math.PI*2);
 ctx.fill();
 }
 ctx.fillStyle="#111";
 ctx.beginPath();
 if(laugh){
-ctx.ellipse(headX+turnFace*4,headY+bounce-jump+(reaction===2?5:0)+9,8*(1-turnFace*0.2),5,0,0,Math.PI*2);
+ctx.ellipse(headX+turnFace*10,headY+bounce-jump+(reaction===2?5:0)+9,8*(1-turnFace*0.5),5*(1-turnFace*0.5),0,0,Math.PI*2);
 }else{
-ctx.ellipse(headX+turnFace*4,headY+bounce-jump+(reaction===2?5:0)+10,mouthSize*(1-turnFace*0.4),(mouthSize+2)*(1-turnFace*0.5),0,0,Math.PI*2);
+ctx.ellipse(headX+turnFace*10,headY+bounce-jump+(reaction===2?5:0)+10,mouthSize*(1-turnFace*0.5 ),(mouthSize+2)*(1-turnFace*0.5),0,0,Math.PI*2);
             }
 
 
