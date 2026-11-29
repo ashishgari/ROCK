@@ -156,7 +156,7 @@ let armShake=comedyWalk?Math.sin(step*2)*12:Math.sin(step*3)*1;
 let walkArm=comedyWalk?Math.sin(step*2)*18:0;
 let armSlip=(step%100>40&&step%100<55)?Math.sin((step%100-40)/15*Math.PI):0;
 
-let armTurn=turnFace*18;
+let armTurn=turnFace*8;
 
 ctx.beginPath();
 ctx.lineWidth=5;
