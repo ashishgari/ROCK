@@ -148,7 +148,7 @@ ctx.fill();
     ctx.lineWidth=10;
 ctx.beginPath();
 ctx.moveTo(headX+bodyTurn,145+bounce);
-ctx.lineTo(headX,220+bounce);
+ctx.quadraticCurveTo(headX+28,185+bounce,headX,220+bounce);
 ctx.stroke();
 // हाथों का डांस और साइड टर्न
 let armShake=comedyWalk?Math.sin(step*2)*12:Math.sin(step*3)*1;
