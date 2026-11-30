@@ -74,7 +74,7 @@ ctx.stroke();
     // गर्दन
 ctx.beginPath();
 ctx.lineWidth=5;
-ctx.moveTo(headX+bodyTurn*0.3,headY+bounce-jump+23);
+ctx.moveTo(headX+bodyTurn*0.3,headY+bounce-jump+19);
 ctx.lineTo(headX+bodyTurn,145+bounce);
 ctx.stroke();
     let mouthSize=6+Math.abs(Math.sin(step*2))*3;
@@ -161,10 +161,10 @@ ctx.beginPath();
 ctx.lineWidth=5;
 
 ctx.moveTo(headX+bodyTurn,160);
-ctx.lineTo(headX-35+armShake+walkArm-armSlip*20+armTurn,175+walkArm-armSlip*20);
+ctx.quadraticCurveTo(headX-25+armShake,165+walkArm,headX-35+armShake+walkArm-armSlip*20+armTurn,175+walkArm-armSlip*20);
 
 ctx.moveTo(headX+bodyTurn,160);
-ctx.lineTo(headX+35-armShake-walkArm+armSlip*20-armTurn,175-walkArm-armSlip*20);
+ctx.quadraticCurveTo(headX+25-armShake,165-walkArm,headX+35-armShake-walkArm+armSlip*20-armTurn,175-walkArm-armSlip*20);
 
 ctx.stroke();
 
