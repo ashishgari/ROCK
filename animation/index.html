@@ -122,7 +122,7 @@ ctx.globalAlpha=blink;
 ctx.beginPath();
 // पहली पुतली अस्थायी रूप से बंद
 ctx.arc(headX+(-8+eyeMove+turnFace*5)*(1-turnFace*0.45),headY+bounce-jump+(reaction===2?5:0)-5,2,0,Math.PI*2);
-ctx.arc(headX+(8+eyeMove+turnFace*5)*(1-turnFace*0.45),headY+bounce-jump+(reaction===2?5:0)-5,2*Math.max(0,1-turnFace*2),0,Math.PI*2);
+ctx.arc(headX+(8+eyeMove+turnFace*5)*(1-turnFace*0.45),headY+bounce-jump+(reaction===2?5:0)-5,turnFace<0.95?2:0,0,Math.PI*2);
 ctx.fill();
     ctx.globalAlpha=1;
 
