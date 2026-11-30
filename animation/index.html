@@ -141,17 +141,6 @@ ctx.ellipse(headX+turnFace*10,headY+bounce-jump+(reaction===2?5:0)+10,mouthSize*
 ctx.fill();
 
 
-
-// शरीर और कमर का टर्न
-ctx.beginPath();
-ctx.moveTo(headX+bodyTurn,145+bounce);
-ctx.quadraticCurveTo(headX+48,165+bounce,headX+35,195+bounce);
-ctx.quadraticCurveTo(headX+25,220+bounce,headX+8,220+bounce);
-ctx.quadraticCurveTo(headX-25,220+bounce,headX-35,195+bounce);
-ctx.quadraticCurveTo(headX-48,165+bounce,headX+bodyTurn,145+bounce);
-ctx.closePath();
-ctx.fillStyle="#ffffff";
-ctx.fill();
 // हाथों का डांस और साइड टर्न
 let armShake=comedyWalk?Math.sin(step*2)*12:Math.sin(step*3)*1;
 let walkArm=comedyWalk?Math.sin(step*2)*18:0;
@@ -169,6 +158,17 @@ ctx.moveTo(headX+bodyTurn+12,160);
 ctx.quadraticCurveTo(headX+25-armShake,165-walkArm,headX+48-armShake-walkArm+armSlip*20-armTurn,175-walkArm-armSlip*20);
 
 ctx.stroke();
+    
+// शरीर और कमर का टर्न
+ctx.beginPath();
+ctx.moveTo(headX+bodyTurn,145+bounce);
+ctx.quadraticCurveTo(headX+48,165+bounce,headX+35,195+bounce);
+ctx.quadraticCurveTo(headX+25,220+bounce,headX+8,220+bounce);
+ctx.quadraticCurveTo(headX-25,220+bounce,headX-35,195+bounce);
+ctx.quadraticCurveTo(headX-48,165+bounce,headX+bodyTurn,145+bounce);
+ctx.closePath();
+ctx.fillStyle="#ffffff";
+ctx.fill();
 
 // बिना क्रॉस किए पैरों का डांस
 ctx.beginPath();
