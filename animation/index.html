@@ -161,7 +161,7 @@ ctx.beginPath();
 ctx.lineWidth=5;
 
 ctx.moveTo(headX+bodyTurn-12,160);
-ctx.quadraticCurveTo(headX-25+armShake,165+walkArm,headx-48+armShake+walkArm-armSlip*20+armTurn,175+walkArm-armSlip*20);
+ctx.quadraticCurveTo(headX-25+armShake,165+walkArm,headX-48+armShake+walkArm-armSlip*20+armTurn,175+walkArm-armSlip*20);
 
 ctx.moveTo(headX+bodyTurn+12,160);
 ctx.quadraticCurveTo(headX+25-armShake,165-walkArm,headX+48-armShake-walkArm+armSlip*20-armTurn,175-walkArm-armSlip*20);
@@ -187,7 +187,7 @@ ctx.lineTo(headX-20+legTurn*15,245+bounce-liftLeft);
 ctx.lineTo(headX-20+swingLeg-slip*25+legTurn*15,270-liftLeft);
 
 // दायाँ पैर
-ctx.moveTo(-5-legTurn*5,220+bounce);
+ctx.moveTo(headX+5-legTurn*5,220+bounce);
 ctx.lineTo(headX+20-legTurn*15,245+bounce-liftRight);
 ctx.lineTo(headX+20-swingLeg+slip*25-legTurn*15,270-liftRight);
 
