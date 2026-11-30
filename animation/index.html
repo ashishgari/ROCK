@@ -160,10 +160,10 @@ let armTurn=turnFace*8;
 ctx.beginPath();
 ctx.lineWidth=5;
 
-ctx.moveTo(headX+bodyTurn,175);
+ctx.moveTo(headX+bodyTurn-12,160);
 ctx.quadraticCurveTo(headX-25+armShake,165+walkArm,headX-35+armShake+walkArm-armSlip*20+armTurn,175+walkArm-armSlip*20);
 
-ctx.moveTo(headX+bodyTurn,175);
+ctx.moveTo(headX+bodyTurn+12,160);
 ctx.quadraticCurveTo(headX+25-armShake,165-walkArm,headX+35-armShake-walkArm+armSlip*20-armTurn,175-walkArm-armSlip*20);
 
 ctx.stroke();
