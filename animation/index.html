@@ -68,11 +68,13 @@ ctx.translate(headX,headY+bounce-jump);
 ctx.scale(1-turnFace*0.45,1);
 ctx.arc(0,0,25,0,Math.PI*2);
 ctx.restore();
+    ctx.fillStyle="#ffffff";
+ctx.fill();
 ctx.stroke();
     // गर्दन
 ctx.beginPath();
 ctx.lineWidth=5;
-ctx.moveTo(headX+bodyTurn*0.4,headY+bounce-jump+23);
+ctx.moveTo(headX,headY+bounce-jump+23);
 ctx.lineTo(headX+bodyTurn,145+bounce);
 ctx.stroke();
     let mouthSize=6+Math.abs(Math.sin(step*2))*3;
@@ -147,10 +149,10 @@ ctx.fill();
 // शरीर और कमर का टर्न
 ctx.beginPath();
 ctx.moveTo(headX+bodyTurn,145+bounce);
-ctx.quadraticCurveTo(headX+38,180+bounce,headX+8,220+bounce);
-ctx.quadraticCurveTo(headX-20,185+bounce,headX+bodyTurn,145+bounce);
+ctx.quadraticCurveTo(headX+55,180+bounce,headX+8,220+bounce);
+ctx.quadraticCurveTo(headx-40,185+bounce,headX+bodyTurn,145+bounce);
 ctx.closePath();
-ctx.fillStyle="#111";
+ctx.fillStyle="#ffffff";
 ctx.fill();
 // हाथों का डांस और साइड टर्न
 let armShake=comedyWalk?Math.sin(step*2)*12:Math.sin(step*3)*1;
@@ -184,12 +186,12 @@ let slip=(slipPhase>40&&slipPhase<55)?Math.sin((slipPhase-40)/15*Math.PI):0;
 
 
 // बायाँ पैर
-ctx.moveTo(headX-5+legTurn*5,220+bounce);
+ctx.moveTo(headX+5+legTurn*5,220+bounce);
 ctx.lineTo(headX-20+legTurn*15,245+bounce-liftLeft);
 ctx.lineTo(headX-20+swingLeg-slip*25+legTurn*15,270-liftLeft);
 
 // दायाँ पैर
-ctx.moveTo(headX+5-legTurn*5,220+bounce);
+ctx.moveTo(-5-legTurn*5,220+bounce);
 ctx.lineTo(headX+20-legTurn*15,245+bounce-liftRight);
 ctx.lineTo(headX+20-swingLeg+slip*25-legTurn*15,270-liftRight);
 
