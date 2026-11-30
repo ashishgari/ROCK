@@ -158,6 +158,19 @@ ctx.moveTo(headX+bodyTurn+12,160);
 ctx.quadraticCurveTo(headX+25-armShake,165-walkArm,headX+48-armShake-walkArm+armSlip*20-armTurn,175-walkArm-armSlip*20);
 
 ctx.stroke();
+    // दोनों हाथों की हथेलियाँ
+ctx.fillStyle="#ffffff";
+ctx.lineWidth=3;
+ctx.beginPath();
+
+ctx.arc(headX-48+armShake+walkArm-armSlip*20+armTurn,
+175+walkArm-armSlip*20,5,0,Math.PI*2);
+
+ctx.arc(headX+48-armShake-walkArm+armSlip*20-armTurn,
+175-walkArm-armSlip*20,5,0,Math.PI*2);
+
+ctx.fill();
+ctx.stroke();
     
 // शरीर और कमर का टर्न
 ctx.beginPath();
