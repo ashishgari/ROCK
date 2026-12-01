@@ -156,6 +156,7 @@ let walkArm=comedyWalk?Math.sin(step*2)*18:0;
 let armSlip=(step%100>40&&step%100<55)?Math.sin((step%100-40)/15*Math.PI):0;
 
 let armTurn=turnFace*8;
+    let shoulderY=outfit==="none"?150:176;
 
 // मुड़ने पर हाथों की चौड़ाई
 let leftArmScale=1-turnFace*0.55;
@@ -168,7 +169,7 @@ ctx.lineCap="round";
 // बायाँ हाथ - पीछे वाला
 ctx.moveTo(
 headX-(outfit==="none"?12:28)*leftArmScale+bodyTurn,
-outfit==="none"?150+bounce:176+bounce
+shoulderY+bounce
 );
 
 ctx.quadraticCurveTo(
@@ -181,7 +182,7 @@ headX-65*leftArmScale+armShake+walkArm-armSlip*20+armTurn,
 // दायाँ हाथ - सामने वाला
 ctx.moveTo(
 headX+(outfit==="none"?12:28)*rightArmScale+bodyTurn,
-outfit==="none"?150+bounce:176+bounce
+shoulderY+bounce
 );
 
 ctx.quadraticCurveTo(
