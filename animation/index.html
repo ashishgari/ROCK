@@ -157,29 +157,37 @@ let armSlip=(step%100>40&&step%100<55)?Math.sin((step%100-40)/15*Math.PI):0;
 
 let armTurn=turnFace*8;
 
+// मुड़ने पर हाथों की चौड़ाई
+let leftArmScale=1-turnFace*0.55;
+let rightArmScale=1-turnFace*0.15;
+
 ctx.beginPath();
 ctx.lineWidth=5;
 ctx.lineCap="round";
 
-// बायाँ हाथ
+// बायाँ हाथ - पीछे वाला
 ctx.moveTo(
-outfit==="none"?headX-12+bodyTurn:headX-28+bodyTurn,
+headX-(outfit==="none"?12:28)*leftArmScale+bodyTurn,
 outfit==="none"?150+bounce:176+bounce
 );
+
 ctx.quadraticCurveTo(
-headX-42+armShake,180+bounce+walkArm,
-headX-65+armShake+walkArm-armSlip*20+armTurn,
+headX-42*leftArmScale+armShake,
+180+bounce+walkArm,
+headX-65*leftArmScale+armShake+walkArm-armSlip*20+armTurn,
 190+bounce+walkArm-armSlip*20
 );
 
-// दायाँ हाथ
+// दायाँ हाथ - सामने वाला
 ctx.moveTo(
-outfit==="none"?headX+12+bodyTurn:headX+28+bodyTurn,
+headX+(outfit==="none"?12:28)*rightArmScale+bodyTurn,
 outfit==="none"?150+bounce:176+bounce
 );
+
 ctx.quadraticCurveTo(
-headX+42-armShake,180+bounce-walkArm,
-headX+65-armShake-walkArm+armSlip*20-armTurn,
+headX+42*rightArmScale-armShake,
+180+bounce-walkArm,
+headX+65*rightArmScale-armShake-walkArm+armSlip*20-armTurn,
 190+bounce-walkArm-armSlip*20
 );
 
