@@ -150,8 +150,7 @@ ctx.ellipse(headX+turnFace*10,headY+bounce-jump+(reaction===2?5:0)+10,mouthSize*
 
 ctx.fill();
 
-
-// हाथों का डांस और साइड टर्न
+    // हाथों का डांस और साइड टर्न
 let armShake=comedyWalk?Math.sin(step*2)*12:Math.sin(step*3)*1;
 let walkArm=comedyWalk?Math.sin(step*2)*18:0;
 let armSlip=(step%100>40&&step%100<55)?Math.sin((step%100-40)/15*Math.PI):0;
@@ -163,19 +162,25 @@ ctx.lineWidth=5;
 ctx.lineCap="round";
 
 // बायाँ हाथ
-ctx.moveTo(headX-28+bodyTurn,176+bounce);
+ctx.moveTo(
+outfit==="none"?headX-12+bodyTurn:headX-28+bodyTurn,
+outfit==="none"?150+bounce:176+bounce
+);
 ctx.quadraticCurveTo(
-headX-40+armShake,174+bounce+walkArm,
-headX-48+armShake+walkArm-armSlip*20+armTurn,
-175+bounce+walkArm-armSlip*20
+headX-42+armShake,180+bounce+walkArm,
+headX-65+armShake+walkArm-armSlip*20+armTurn,
+190+bounce+walkArm-armSlip*20
 );
 
 // दायाँ हाथ
-ctx.moveTo(headX+28+bodyTurn,176+bounce);
+ctx.moveTo(
+outfit==="none"?headX+12+bodyTurn:headX+28+bodyTurn,
+outfit==="none"?150+bounce:176+bounce
+);
 ctx.quadraticCurveTo(
-headX+40-armShake,174+bounce-walkArm,
-headX+48-armShake-walkArm+armSlip*20-armTurn,
-175+bounce-walkArm-armSlip*20
+headX+42-armShake,180+bounce-walkArm,
+headX+65-armShake-walkArm+armSlip*20-armTurn,
+190+bounce-walkArm-armSlip*20
 );
 
 ctx.stroke();
