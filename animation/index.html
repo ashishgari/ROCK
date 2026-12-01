@@ -193,7 +193,15 @@ ctx.lineTo(headX-27+swingLeg-slip*25+legTurn*15,270-liftLeft);
 ctx.moveTo(headX+5-legTurn*5,220+bounce);
 ctx.lineTo(headX+27-legTurn*15,245+bounce-liftRight);
 ctx.lineTo(headX+27-swingLeg+slip*25-legTurn*15,270-liftRight);
+// बायाँ जूता
+ctx.moveTo(headX-27+swingLeg-slip*25+legTurn*15,270-liftLeft);
+ctx.lineTo(headX-40+swingLeg-slip*25+legTurn*15,274-liftLeft);
+ctx.lineTo(headX-38+swingLeg-slip*25+legTurn*15,277-liftLeft);
 
+// दायाँ जूता
+ctx.moveTo(headX+27-swingLeg+slip*25-legTurn*15,270-liftRight);
+ctx.lineTo(headX+40-swingLeg+slip*25-legTurn*15,274-liftRight);
+ctx.lineTo(headX+38-swingLeg+slip*25-legTurn*15,277-liftRight);
 ctx.stroke();
 ctx.restore();
 step+=0.12;
