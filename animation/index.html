@@ -81,12 +81,7 @@ ctx.restore();
     ctx.fillStyle="#ffffff";
 ctx.fill();
 ctx.stroke();
-    // गर्दन
-ctx.beginPath();
-ctx.lineWidth=5;
-ctx.moveTo(headX+bodyTurn*0.3,headY+bounce-jump+19);
-ctx.lineTo(headX+bodyTurn,145+bounce);
-ctx.stroke();
+    
     let mouthSize=6+Math.abs(Math.sin(step*2))*3;
 let laugh=reaction===0;
     let scared=reaction===2;
