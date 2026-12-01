@@ -161,17 +161,16 @@ ctx.stroke();
     
   
     
-// शरीर और कमर का टर्न
+// Stickman का शरीर
 ctx.beginPath();
-ctx.moveTo(headX+bodyTurn,145+bounce);
-ctx.quadraticCurveTo(headX+48,165+bounce,headX+35,195+bounce);
-ctx.quadraticCurveTo(headX+25,220+bounce,headX+8,220+bounce);
-ctx.quadraticCurveTo(headX-25,220+bounce,headX-35,195+bounce);
-ctx.quadraticCurveTo(headX-48,165+bounce,headX+bodyTurn,145+bounce);
-ctx.closePath();
-ctx.fillStyle="#ffffff";
-ctx.fill();
+ctx.strokeStyle="#111";
+ctx.lineWidth=6;
+ctx.lineCap="round";
 
+ctx.moveTo(headX+bodyTurn*0.3,145+bounce);
+ctx.lineTo(headX,220+bounce);
+
+ctx.stroke();
 // बिना क्रॉस किए पैरों का डांस
 ctx.beginPath();
 ctx.lineWidth=6;
