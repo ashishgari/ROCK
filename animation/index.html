@@ -13,11 +13,20 @@ canvas{background:#d9efff;width:95%;max-width:600px;border-radius:12px}
 <body>
 <h2>ALIS 2D Animation Studio</h2>
 <p>हमारा पहला एनिमेशन</p>
+  <select id="outfitSelect">
+  <option value="none">बिना कपड़ों वाला</option>
+  <option value="tshirt">T-Shirt</option>
+</select>
+<br><br>
 <canvas id="scene" width="600" height="350"></canvas>
 <script>
 const c=document.getElementById("scene");
 const ctx=c.getContext("2d");
 let x=50,step=0;
+  let outfit = "none"; // none = बिना कपड़ों वाला Stickman
+  document.getElementById("outfitSelect").addEventListener("change", function(){
+    outfit = this.value;
+});
   function animate(){
 ctx.clearRect(0,0,600,350);
     let fallPhase=step%160;
@@ -161,7 +170,11 @@ ctx.stroke();
     
   
     
-// Stickman का शरीर
+// Stickman का शरीर और कपड़े
+
+if(outfit==="none"){
+
+// बिना कपड़ों वाला मूल शरीर
 ctx.beginPath();
 ctx.strokeStyle="#111";
 ctx.lineWidth=6;
@@ -169,8 +182,36 @@ ctx.lineCap="round";
 
 ctx.moveTo(headX+bodyTurn*0.3,145+bounce);
 ctx.lineTo(headX,220+bounce);
-
 ctx.stroke();
+
+}
+
+else if(outfit==="tshirt"){
+
+// T-shirt
+ctx.beginPath();
+ctx.fillStyle="#36a9e1";
+ctx.strokeStyle="#111";
+ctx.lineWidth=4;
+ctx.lineJoin="round";
+
+ctx.moveTo(headX+bodyTurn*0.3,145+bounce);
+ctx.lineTo(headX+18+bodyTurn,151+bounce);
+ctx.lineTo(headX+34+bodyTurn,163+bounce);
+ctx.lineTo(headX+28+bodyTurn,178+bounce);
+ctx.lineTo(headX+17+bodyTurn,172+bounce);
+ctx.lineTo(headX+13,220+bounce);
+ctx.lineTo(headX-13,220+bounce);
+ctx.lineTo(headX-17+bodyTurn,172+bounce);
+ctx.lineTo(headX-28+bodyTurn,178+bounce);
+ctx.lineTo(headX-34+bodyTurn,163+bounce);
+ctx.lineTo(headX-18+bodyTurn,151+bounce);
+ctx.closePath();
+
+ctx.fill();
+ctx.stroke();
+
+}
 // बिना क्रॉस किए पैरों का डांस
 ctx.beginPath();
 ctx.lineWidth=6;
