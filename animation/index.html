@@ -164,10 +164,10 @@ ctx.lineWidth=3;
 ctx.beginPath();
 
 ctx.arc(headX-48+armShake+walkArm-armSlip*20+armTurn,
-175+walkArm-armSlip*20,5,0,Math.PI*2);
+175+walkArm-armSlip*20,4,0,Math.PI*2);
 
 ctx.arc(headX+48-armShake-walkArm+armSlip*20-armTurn,
-175-walkArm-armSlip*20,5,0,Math.PI*2);
+175-walkArm-armSlip*20,4,0,Math.PI*2);
 
 ctx.fill();
 ctx.stroke();
@@ -183,11 +183,14 @@ let rightHandY=175-walkArm-armSlip*20;
 
 for(let i=0;i<3;i++){
   let spread=(i-1)*4;
-  ctx.moveTo(leftHandX,leftHandY);
-  ctx.lineTo(leftHandX-5+spread,leftHandY+7);
 
-  ctx.moveTo(rightHandX,rightHandY);
-  ctx.lineTo(rightHandX+5-spread,rightHandY+7);
+  // बाएँ हाथ की उँगलियाँ
+  ctx.moveTo(leftHandX-3,leftHandY+1);
+  ctx.lineTo(leftHandX-7+spread,leftHandY+8);
+
+  // दाएँ हाथ की उँगलियाँ
+  ctx.moveTo(rightHandX+3,rightHandY+1);
+  ctx.lineTo(rightHandX+7-spread,rightHandY+8);
 }
 
 ctx.stroke();
