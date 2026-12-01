@@ -16,6 +16,7 @@ canvas{background:#d9efff;width:95%;max-width:600px;border-radius:12px}
   <select id="outfitSelect">
   <option value="none">बिना कपड़ों वाला</option>
   <option value="tshirt">T-Shirt</option>
+    <option value="shirt">Shirt</option>
 </select>
 <br><br>
 <canvas id="scene" width="600" height="350"></canvas>
@@ -212,6 +213,40 @@ ctx.fill();
 ctx.stroke();
 
 }
+    else if(outfit==="shirt"){
+
+// Shirt का शरीर
+ctx.beginPath();
+ctx.fillStyle="#f5f5f5";
+ctx.strokeStyle="#111";
+ctx.lineWidth=4;
+ctx.lineJoin="round";
+
+ctx.moveTo(headX+bodyTurn*0.3,145+bounce);
+ctx.lineTo(headX+18+bodyTurn,151+bounce);
+ctx.lineTo(headX+34+bodyTurn,163+bounce);
+ctx.lineTo(headX+28+bodyTurn,178+bounce);
+ctx.lineTo(headX+17+bodyTurn,172+bounce);
+ctx.lineTo(headX+13,220+bounce);
+ctx.lineTo(headX-13,220+bounce);
+ctx.lineTo(headX-17+bodyTurn,172+bounce);
+ctx.lineTo(headX-28+bodyTurn,178+bounce);
+ctx.lineTo(headX-34+bodyTurn,163+bounce);
+ctx.lineTo(headX-18+bodyTurn,151+bounce);
+ctx.closePath();
+
+ctx.fill();
+ctx.stroke();
+
+// Shirt के बटन
+ctx.fillStyle="#111";
+ctx.beginPath();
+ctx.arc(headX,165+bounce,2,0,Math.PI*2);
+ctx.arc(headX,180+bounce,2,0,Math.PI*2);
+ctx.arc(headX,195+bounce,2,0,Math.PI*2);
+ctx.fill();
+
+    }
 // बिना क्रॉस किए पैरों का डांस
 ctx.beginPath();
 ctx.lineWidth=6;
