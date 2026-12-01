@@ -276,12 +276,12 @@ let slip=(slipPhase>40&&slipPhase<55)?Math.sin((slipPhase-40)/15*Math.PI):0;
 
 
 // बायाँ पैर
-ctx.moveTo(headX+5+legTurn*5,220+bounce);
+ctx.moveTo(headX-7+legTurn*5,220+bounce);
 ctx.lineTo(headX-27+legTurn*15,245+bounce-liftLeft);
 ctx.lineTo(headX-27+swingLeg-slip*25+legTurn*15,270-liftLeft);
 
 // दायाँ पैर
-ctx.moveTo(headX+5-legTurn*5,220+bounce);
+ctx.moveTo(headX+7-legTurn*5,220+bounce);
 ctx.lineTo(headX+27-legTurn*15,245+bounce-liftRight);
 ctx.lineTo(headX+27-swingLeg+slip*25-legTurn*15,270-liftRight);
 // बायाँ जूता
