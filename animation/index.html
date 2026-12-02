@@ -149,7 +149,7 @@ ctx.fill();
 let armShake=comedyWalk?Math.sin(step*2)*12:Math.sin(step*3)*1;
 let walkArm=comedyWalk?Math.sin(step*2)*18:0;
     let laughMove=reaction===0?1:0;
-let laughArm=laughMove*22;
+let laughArm=laughMove*27;
 let armSlip=(step%100>40&&step%100<55)?Math.sin((step%100-40)/15*Math.PI):0;
 
 let armTurn=turnFace*8;
@@ -174,9 +174,10 @@ shoulderY+bounce
 ctx.quadraticCurveTo(
 headX-42*leftArmScale+armShake+ laughArm,
 180+bounce+walkArm,
-headX-65*leftArmScale+armShake+walkArm-armSlip*20
-190+bounce+walkArm-armSlip*20+laughArm*0.5
+headX-65*leftArmScale+armShake+walkArm-armSlip*20+armTurn+ laughArm*2,
+190+bounce+walkArm-armSlip*20
 );
+
 
 // दायाँ हाथ - सामने वाला
 ctx.moveTo(
@@ -187,9 +188,10 @@ shoulderY+bounce
 ctx.quadraticCurveTo(
 headX+42*rightArmScale-armShake-laughArm,
 180+bounce-walkArm,
-headX+65*rightArmScale-armShake-walkArm+armSlip*20
-190+bounce-walkArm-armSlip*20-laughArm*0.5
+headX+65*rightArmScale-armShake-walkArm+armSlip*20-armTurn-laughArm*2,
+190+bounce-walkArm-armSlip*20
 );
+
 
 ctx.stroke();
   
