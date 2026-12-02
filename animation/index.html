@@ -76,6 +76,8 @@ let bodyTurn=turnFace*18;
     ctx.save();
 ctx.translate(headX,220+bounce);
 ctx.rotate(laugh ? 0.20 : 0);
+ctx.translate(-headX,-(220+bounce));
+
 // सिर
 ctx.strokeStyle="#111";
 ctx.lineWidth=5;
