@@ -184,23 +184,28 @@ let rightShoulderX=headX+5+bodyTurn*0.3;
 let upperArm=25;
 let lowerArm=25;
 
-// हाथों के कोण
-let leftAngle=laugh?0.18:-0.75+armMove;
-let rightAngle=laugh?-0.18:0.75-armMove;
+
+
+// कोहनी और कलाई के अलग-अलग कोण
+let leftElbowAngle=laugh?0.55:-0.75+armMove;
+let rightElbowAngle=laugh?-0.55:0.75-armMove;
+
+let leftWristAngle=laugh?-0.35:leftElbowAngle;
+let rightWristAngle=laugh?0.35:rightElbowAngle;
 
 // कोहनी की जगह
-let leftElbowX=leftShoulderX+Math.sin(leftAngle)*upperArm;
-let leftElbowY=shoulderY+bounce+Math.cos(leftAngle)*upperArm;
+let leftElbowX=leftShoulderX+Math.sin(leftElbowAngle)*upperArm;
+let leftElbowY=shoulderY+bounce+Math.cos(leftElbowAngle)*upperArm;
 
-let rightElbowX=rightShoulderX+Math.sin(rightAngle)*upperArm;
-let rightElbowY=shoulderY+bounce+Math.cos(rightAngle)*upperArm;
+let rightElbowX=rightShoulderX+Math.sin(rightElbowAngle)*upperArm;
+let rightElbowY=shoulderY+bounce+Math.cos(rightElbowAngle)*upperArm;
 
 // कलाई की जगह
-let leftHandX=leftElbowX+Math.sin(leftAngle)*lowerArm;
-let leftHandY=leftElbowY+Math.cos(leftAngle)*lowerArm;
+let leftHandX=leftElbowX+Math.sin(leftWristAngle)*lowerArm;
+let leftHandY=leftElbowY+Math.cos(leftWristAngle)*lowerArm;
 
-let rightHandX=rightElbowX+Math.sin(rightAngle)*lowerArm;
-let rightHandY=rightElbowY+Math.cos(rightAngle)*lowerArm;
+let rightHandX=rightElbowX+Math.sin(rightWristAngle)*lowerArm;
+let rightHandY=rightElbowY+Math.cos(rightWristAngle)*lowerArm;
 
 // हाथ बनाना
 ctx.beginPath();
