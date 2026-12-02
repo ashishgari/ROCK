@@ -73,6 +73,9 @@ ctx.rotate(fall*Math.PI/2);
     
     
 let bodyTurn=turnFace*18;
+    ctx.save();
+ctx.translate(headX,220+bounce);
+ctx.rotate(laugh ? 0.20 : 0);
 // सिर
 ctx.strokeStyle="#111";
 ctx.lineWidth=5;
@@ -302,6 +305,7 @@ ctx.arc(headX,195+bounce,2,0,Math.PI*2);
 ctx.fill();
 
     }
+    ctx.restore();
 // बिना क्रॉस किए पैरों का डांस
 ctx.beginPath();
 ctx.lineWidth=6;
