@@ -190,8 +190,8 @@ let lowerArm=25;
     let leftElbowAngle=laugh?-0.55:-0.75+armMove;
 let rightElbowAngle=laugh?0.55:0.75-armMove;
 
-let leftWristAngle=laugh?0.9:leftElbowAngle;
-let rightWristAngle=laugh?-0.9:rightElbowAngle;
+let leftWristAngle=laugh?1.1:leftElbowAngle;
+let rightWristAngle=laugh?-1.1:rightElbowAngle;
 
 // कोहनी की जगह
 let leftElbowX=leftShoulderX+Math.sin(leftElbowAngle)*upperArm;
