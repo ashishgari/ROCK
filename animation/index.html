@@ -145,53 +145,52 @@ ctx.ellipse(headX+turnFace*10,headY+bounce-jump+(reaction===2?5:0)+10,mouthSize*
 
 ctx.fill();
 
-    // हाथों का डांस और साइड टर्न
-let armShake=comedyWalk?Math.sin(step*2)*12:Math.sin(step*3)*1;
-let walkArm=comedyWalk?Math.sin(step*2)*18:0;
-    let laughMove=reaction===0?1:0;
-let laughArm=laughMove*27;
-let armSlip=(step%100>40&&step%100<55)?Math.sin((step%100-40)/15*Math.PI):0;
+    // हाथों की स्थिर लंबाई और प्राकृतिक मूवमेंट
 
-let armTurn=turnFace*8;
-    let shoulderY=outfit==="none"?150:176;
-    let leftShoulderX=headX-5+bodyTurn*0.3;
+let armMove=comedyWalk?Math.sin(step*2)*0.3:Math.sin(step*3)*0.08;
+let laughMove=reaction===0?1:0;
+
+let shoulderY=outfit==="none"?150:163;
+
+let leftShoulderX=headX-5+bodyTurn*0.3;
 let rightShoulderX=headX+5+bodyTurn*0.3;
 
-// मुड़ने पर हाथों की चौड़ाई
-let leftArmScale=1-turnFace*0.55;
-let rightArmScale=1-turnFace*0.15;
+// दोनों हाथों की लंबाई
+let upperArm=25;
+let lowerArm=25;
 
+// हाथों के कोण
+let leftAngle=-0.75+armMove+ laughMove*0.55;
+let rightAngle=0.75-armMove-laughMove*0.55;
+
+// कोहनी की जगह
+let leftElbowX=leftShoulderX+Math.sin(leftAngle)*upperArm;
+let leftElbowY=shoulderY+bounce+Math.cos(leftAngle)*upperArm;
+
+let rightElbowX=rightShoulderX+Math.sin(rightAngle)*upperArm;
+let rightElbowY=shoulderY+bounce+Math.cos(rightAngle)*upperArm;
+
+// कलाई की जगह
+let leftHandX=leftElbowX+Math.sin(leftAngle)*lowerArm;
+let leftHandY=leftElbowY+Math.cos(leftAngle)*lowerArm;
+
+let rightHandX=rightElbowX+Math.sin(rightAngle)*lowerArm;
+let rightHandY=rightElbowY+Math.cos(rightAngle)*lowerArm;
+
+// हाथ बनाना
 ctx.beginPath();
 ctx.lineWidth=5;
 ctx.lineCap="round";
 
-// बायाँ हाथ - पीछे वाला
-ctx.moveTo(
-leftShoulderX,
-shoulderY+bounce
-);
+// बायाँ हाथ
+ctx.moveTo(leftShoulderX,shoulderY+bounce);
+ctx.lineTo(leftElbowX,leftElbowY);
+ctx.lineTo(leftHandX,leftHandY);
 
-ctx.quadraticCurveTo(
-headX-42*leftArmScale+armShake+ laughArm,
-180+bounce+walkArm,
-headX-65*leftArmScale+armShake+walkArm-armSlip*20+armTurn+ laughArm*2,
-190+bounce+walkArm-armSlip*20
-);
-
-
-// दायाँ हाथ - सामने वाला
-ctx.moveTo(
-rightShoulderX,
-shoulderY+bounce
-);
-
-ctx.quadraticCurveTo(
-headX+42*rightArmScale-armShake-laughArm,
-180+bounce-walkArm,
-headX+65*rightArmScale-armShake-walkArm+armSlip*20-armTurn-laughArm*2,
-190+bounce-walkArm-armSlip*20
-);
-
+// दायाँ हाथ
+ctx.moveTo(rightShoulderX,shoulderY+bounce);
+ctx.lineTo(rightElbowX,rightElbowY);
+ctx.lineTo(rightHandX,rightHandY);
 
 ctx.stroke();
   
