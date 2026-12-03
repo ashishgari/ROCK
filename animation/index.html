@@ -126,7 +126,19 @@ if(laugh){
 ctx.strokeStyle="#111";
 ctx.lineWidth=3;
 ctx.beginPath();
+if(laugh){
+    ctx.strokeStyle="#111";
+    ctx.lineWidth=2.5;
+    ctx.beginPath();
 
+    ctx.moveTo(headX-15,headY+bounce-jump+laughBend-laughHeadTilt-17);
+    ctx.quadraticCurveTo(headX-8,headY+bounce-jump+laughBend-laughHeadTilt-23,headX-1,headY+bounce-jump+laughBend-laughHeadTilt-17);
+
+    ctx.moveTo(headX+1,headY+bounce-jump+laughBend-laughHeadTilt-17);
+    ctx.quadraticCurveTo(headX+8,headY+bounce-jump+laughBend-laughHeadTilt-23,headX+15,headY+bounce-jump+laughBend-laughHeadTilt-17);
+
+    ctx.stroke();
+}else{
 ctx.moveTo(headX+
            (-15+turnFace*11)*(1-turnFace*0.45),headY+bounce-jump+(reaction===2?5:0)-(scared?20:14));
 ctx.lineTo(headX+(-3+turnFace*11)*(1-turnFace*0.45),headY+bounce-jump+(reaction===2?5:0)-9);
@@ -136,6 +148,7 @@ ctx.moveTo(headX+(15-turnFace*15)*(1-turnFace*0.45),headY+bounce-jump+(reaction=
 ctx.lineTo(headX+(3-turnFace*15)*(1-turnFace*0.45),headY+bounce-jump+(reaction===2?5:0)-9);
     }
 ctx.stroke();
+}
     
     
     if(scared){
