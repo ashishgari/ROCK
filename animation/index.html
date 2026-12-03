@@ -97,7 +97,7 @@ ctx.stroke();
     let mouthSize=6+Math.abs(Math.sin(step*2))*3;
 
     let scared=reaction===2;
-    let blink=(step%35>33)?0.15:1;
+    let blink=laugh?0.45+Math.abs(Math.sin(step*3))*0.25:(step%35>33)?0.15:1;
     let eyeMove=(fallPhase>=114&&fallPhase<130)
 ?Math.sin(step*1.5)*3
 :(reaction===2?0:Math.sin(step*2)*2)+(fall>0.9?Math.sin(step*2)*2:0);
