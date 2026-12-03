@@ -157,6 +157,25 @@ ctx.beginPath();
 ctx.arc(headX+29,headY+bounce-jump-12+Math.sin(step*8)*4,4,0,Math.PI*2);
 ctx.fill();
     }
+    // हँसते समय गुलाबी गाल
+if(laugh){
+    ctx.fillStyle="rgba(255,105,135,0.35)";
+    ctx.beginPath();
+
+    ctx.ellipse(
+        headX-15,
+        headY+bounce-jump+laughBend-laughHeadTilt+5,
+        5,3,0,0,Math.PI*2
+    );
+
+    ctx.ellipse(
+        headX+15,
+        headY+bounce-jump+laughBend-laughHeadTilt+5,
+        5,3,0,0,Math.PI*2
+    );
+
+    ctx.fill();
+}
 
 // आँखों की पुतलियाँ
 ctx.fillStyle="#111";
