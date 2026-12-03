@@ -73,9 +73,10 @@ ctx.rotate(fall*Math.PI/2);
     
     
 let bodyTurn=turnFace*18;
+let laughBend=laugh?Math.abs(Math.sin(step*2))*8:0;
     ctx.save();
 ctx.translate(headX,220+bounce);
-ctx.rotate(laugh ? 0.20 : 0);
+ctx.rotate(laugh ? 0.12 : 0);
 ctx.translate(-headX,-(220+bounce));
 
 // सिर
@@ -83,7 +84,7 @@ ctx.strokeStyle="#111";
 ctx.lineWidth=5;
 ctx.beginPath();
 ctx.save();
-ctx.translate(headX,headY+bounce-jump);
+ctx.translate(headX,headY+bounce-jump+ laughBend);
 ctx.scale(1-turnFace*0.45,1);
 ctx.arc(0,0,25,0,Math.PI*2);
 ctx.restore();
@@ -181,7 +182,7 @@ ctx.fill();
 let armMove=comedyWalk?Math.sin(step*2)*0.3:Math.sin(step*3)*0.08;
 let laughMove=laugh?1:0;
 
-let shoulderY=outfit==="none"?150:163;
+let shoulderY=(outfit==="none"?150:163)+laughBend*0.6;
 
 let leftShoulderX=headX-5+bodyTurn*0.3;
 let rightShoulderX=headX+5+bodyTurn*0.3;
@@ -232,6 +233,7 @@ ctx.stroke();
   
     
 // Stickman का शरीर और कपड़े
+    let torsoBend=laughBend*0.5;
 
 if(outfit==="none"){
 
@@ -241,7 +243,7 @@ ctx.strokeStyle="#111";
 ctx.lineWidth=6;
 ctx.lineCap="round";
 
-ctx.moveTo(headX+bodyTurn*0.3,145+bounce);
+ctx.moveTo(headX+bodyTurn*0.3,145+bounce+torsoBend);
 ctx.lineTo(headX,220+bounce);
 ctx.stroke();
 
@@ -256,7 +258,7 @@ ctx.strokeStyle="#111";
 ctx.lineWidth=4;
 ctx.lineJoin="round";
 
-ctx.moveTo(headX+bodyTurn*0.3,145+bounce);
+ctx.moveTo(headX+bodyTurn*0.3,145+bounce+torsoBend);
 ctx.lineTo(headX+18+bodyTurn,151+bounce);
 ctx.lineTo(headX+34+bodyTurn,163+bounce);
 ctx.lineTo(headX+28+bodyTurn,178+bounce);
@@ -282,7 +284,7 @@ ctx.strokeStyle="#111";
 ctx.lineWidth=4;
 ctx.lineJoin="round";
 
-ctx.moveTo(headX+bodyTurn*0.3,145+bounce);
+ctx.moveTo(headX+bodyTurn*0.3,145+bounce+torsoBend);
 ctx.lineTo(headX+18+bodyTurn,151+bounce);
 ctx.lineTo(headX+34+bodyTurn,163+bounce);
 ctx.lineTo(headX+28+bodyTurn,178+bounce);
