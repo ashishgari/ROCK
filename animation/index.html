@@ -180,7 +180,7 @@ ctx.fill();
     // हाथों की स्थिर लंबाई और प्राकृतिक मूवमेंट
 
 let armMove=comedyWalk?Math.sin(step*2)*0.3:Math.sin(step*3)*0.08;
-let laughMove=laugh?1:0;
+let laughMove=laugh?Math.sin(step*5)*2:0;
 
 let shoulderY=(outfit==="none"?150:163)+laughBend*0.6;
 
@@ -197,8 +197,8 @@ let lowerArm=25;
     let leftElbowAngle=laugh?-0.55:-0.75+armMove;
 let rightElbowAngle=laugh?0.55:0.75-armMove;
 
-let leftWristAngle=laugh?1.1:leftElbowAngle;
-let rightWristAngle=laugh?-1.1:rightElbowAngle;
+let leftWristAngle=laugh?1.1+laughMove*0.03:leftElbowAngle;
+let rightWristAngle=laugh?-1.1-laughMove*0.03:rightElbowAngle;
 
 // कोहनी की जगह
 let leftElbowX=leftShoulderX+Math.sin(leftElbowAngle)*upperArm;
