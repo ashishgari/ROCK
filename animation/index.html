@@ -180,12 +180,22 @@ if(laugh){
         0,0,Math.PI*2
     );
 }else{
-  if(laugh){
+      ctx.ellipse(
+        headX+turnFace*10,
+        headY+bounce-jump+(reaction===2?5:0)+10,
+        mouthSize*(1-turnFace*0.5),
+        (mouthSize+2)*(1-turnFace*0.5),
+        0,0,Math.PI*2
+    );
+}
+
+ctx.fill();
+      if(laugh){
     ctx.fillStyle="#ff6680";
     ctx.beginPath();
     ctx.ellipse(headX+turnFace*10,headY+bounce-jump+13,4,2.5,0,0,Math.PI*2);
     ctx.fill();
-  }
+      }
     
 
     // हाथों की स्थिर लंबाई और प्राकृतिक मूवमेंट
