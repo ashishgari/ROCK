@@ -53,11 +53,13 @@ let headX=200;
    headX+=shake; 
     headX+=slipMove;
     headX+=walkMove;
-    
-let headY=120;
+
+    let headY=120;
     let calmStand=fallPhase>=78&&fallPhase<130;
 let reaction=Math.floor(step/20)%3;
 let laugh=reaction===0;
+    let laughHeadTilt=laugh?Math.abs(Math.sin(step*2))*3:0;
+    
 
 let dance=comedyWalk?-Math.sin(step*2)*0.6:calmStand?0:Math.sin(step*3);
 
@@ -84,7 +86,7 @@ ctx.strokeStyle="#111";
 ctx.lineWidth=5;
 ctx.beginPath();
 ctx.save();
-ctx.translate(headX,headY+bounce-jump+ laughBend);
+ctx.translate(headX,headY+bounce-jump+ laughBend-laughHeadTilt);
 ctx.scale(1-turnFace*0.45,1);
 ctx.arc(0,0,25,0,Math.PI*2);
 ctx.restore();
