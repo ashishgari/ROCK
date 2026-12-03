@@ -196,6 +196,17 @@ headY+bounce-jump+(reaction===2?5:0)-5,
 );
 ctx.fill();
     ctx.globalAlpha=1;
+    // साइड में मुड़ने पर नाक
+if(turnFace>0.35){
+    ctx.fillStyle="#111";
+    ctx.beginPath();
+    ctx.ellipse(
+        headX+15,
+        headY+bounce-jump+(laugh?laughBend-laughHeadTilt:0)+2,
+        2.5,3,0,0,Math.PI*2
+    );
+    ctx.fill();
+}
 
 // हँसने और हैरान होने वाला मुँह
 // साइड में नाक का संकेत
