@@ -101,14 +101,26 @@ ctx.stroke();
     let eyeMove=(fallPhase>=114&&fallPhase<130)
 ?Math.sin(step*1.5)*3
 :(reaction===2?0:Math.sin(step*2)*2)+(fall>0.9?Math.sin(step*2)*2:0);
-// हैरानी वाली बड़ी आँखें
-ctx.fillStyle="#fff";
-ctx.beginPath();
-ctx.arc(headX+(-8+eyeMove+turnFace*5)*(1-turnFace*0.45),headY+bounce-jump+(reaction===2?5:0)-5,(scared?10:(reaction===1?8:6))*blink,0,Math.PI*2);
+// हँसते समय बंद मुस्कुराती आँखें
+ctx.strokeStyle="#111";
+ctx.lineWidth=3;
+ctx.lineCap="round";
 
-ctx.arc(headX+
-        (8+eyeMove+turnFace*5)*(1-turnFace*0.45),headY+bounce-jump+(reaction===2?5:0)-5,(scared?10:(reaction===1?8:6))*blink*Math.max(0,1-turnFace*2),0,Math.PI*2);
-ctx.fill();
+if(laugh){
+    ctx.beginPath();
+    ctx.moveTo(headX-15,headY+bounce-jump-5);
+    ctx.quadraticCurveTo(headX-8,headY+bounce-jump+3,headX-1,headY+bounce-jump-5);
+
+    ctx.moveTo(headX+1,headY+bounce-jump-5);
+    ctx.quadraticCurveTo(headX+8,headY+bounce-jump+3,headX+15,headY+bounce-jump-5);
+    ctx.stroke();
+}else{
+    ctx.fillStyle="#fff";
+    ctx.beginPath();
+    ctx.arc(headX+(-8+eyeMove+turnFace*5)*(1-turnFace*0.45),headY+bounce-jump+(reaction===2?5:0)-5,(scared?10:(reaction===1?8:6))*blink,0,Math.PI*2);
+    ctx.arc(headX+(8+eyeMove+turnFace*5)*(1-turnFace*0.45),headY+bounce-jump+(reaction===2?5:0)-5,(scared?10:(reaction===1?8:6))*blink*Math.max(0,1-turnFace*2),0,Math.PI*2);
+    ctx.fill();
+}
 
 // गुस्से और डर वाली भौंहें
 ctx.strokeStyle="#111";
