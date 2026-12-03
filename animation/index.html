@@ -108,11 +108,11 @@ ctx.lineCap="round";
 
 if(laugh){
     ctx.beginPath();
-    ctx.moveTo(headX-15,headY+bounce-jump-5);
-    ctx.quadraticCurveTo(headX-8,headY+bounce-jump+3,headX-1,headY+bounce-jump-5);
+    ctx.moveTo(headX-15,headY+bounce-jump+laughBend-laughHeadTilt-5);
+    ctx.quadraticCurveTo(headX-8,headY+bounce-jump+laughBend-laughHeadTilt+3,headX-1,headY+bounce-jump+laughBend-laughHeadTilt-5);
 
-    ctx.moveTo(headX+1,headY+bounce-jump-5);
-    ctx.quadraticCurveTo(headX+8,headY+bounce-jump+3,headX+15,headY+bounce-jump-5);
+    ctx.moveTo(headX+1,headY+bounce-jump+laughBend-laughHeadTilt-5);
+    ctx.quadraticCurveTo(headX+8,headY+bounce-jump+laughBend-laughHeadTilt+3,headX+15,headY+bounce-jump+laughBend-laughHeadTilt-5);
     ctx.stroke();
 }else{
     ctx.fillStyle="#fff";
