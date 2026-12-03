@@ -73,7 +73,7 @@ ctx.rotate(fall*Math.PI/2);
     
     
 let bodyTurn=turnFace*18;
-let laughBend=laugh?Math.abs(Math.sin(step*2))*8:0;
+let laughBend=laugh?Math.abs(Math.sin(step*2))*8+Math.abs(Math.sin(step*5))*2:0;
     ctx.save();
 ctx.translate(headX,220+bounce);
 ctx.rotate(0);
