@@ -12,6 +12,49 @@ canvas{background:#d9efff;width:95%;max-width:600px;border-radius:12px}
 </head>
 <body>
 <h2>ALIS 2D Animation Studio</h2>
+  <div id="storyGenerator">
+  <h3>ALIS Story Generator</h3>
+
+  <input
+    type="text"
+    id="storyTitle"
+    placeholder="अपनी कॉमेडी कहानी का Title लिखें"
+  >
+
+  <button onclick="generateStory()">
+    कहानी बनाओ
+  </button>
+
+  <div id="storyOutput"></div>
+  </div>
+  <script>
+function generateStory(){
+
+  let title = document.getElementById("storyTitle").value.trim();
+
+  if(title === ""){
+    alert("पहले कहानी का Title लिखिए!");
+    return;
+  }
+
+  let events = [
+    "Stickman एक मजेदार काम करने की कोशिश करता है।",
+    "लेकिन अचानक उसके साथ एक अजीब घटना हो जाती है।",
+    "वह अपनी गलती छिपाने की कोशिश करता है।",
+    "उसकी कोशिश से एक और मजेदार मुसीबत खड़ी हो जाती है।",
+    "आखिर में उसकी अपनी ही चाल उस पर उलटी पड़ जाती है।"
+  ];
+
+  let story = "<h3>" + title + "</h3>";
+
+  events.forEach(function(event, index){
+    story += "<p>सीन " + (index + 1) + ": " + event + "</p>";
+  });
+
+  document.getElementById("storyOutput").innerHTML = story;
+}
+  </script>
+  
 <p>हमारा पहला एनिमेशन</p>
   <select id="outfitSelect">
   <option value="none">बिना कपड़ों वाला</option>
