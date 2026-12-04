@@ -37,38 +37,51 @@ function generateStory(){
     return;
   }
 
-  let events = [
-  "Stickman चाय बनाने जाता है, लेकिन चाय खुद उसी पर गिर जाती है।",
-  "Stickman कुर्सी पर बैठने जाता है और कुर्सी पीछे खिसक जाती है।",
-  "Stickman मक्खी भगाने की कोशिश में अपना ही सामान गिरा देता है।",
-  "Stickman आईने में अपनी परछाई देखकर डर जाता है।",
-  "Stickman जूते पहनने की कोशिश करता है, लेकिन जूते आपस में उलझ जाते हैं।",
-  "Stickman खाना छिपाकर खाने जाता है, लेकिन पकड़ा जाता है।",
-  "Stickman दरवाजा खोलने की कोशिश करता है, लेकिन गलत दिशा में खींचता रहता है।",
-  "Stickman फर्श साफ करता है और खुद फिसल जाता है।",
-  "Stickman फोन उठाने जाता है, लेकिन फोन बार-बार दूर खिसक जाता है।",
-  "Stickman सोने की कोशिश करता है, लेकिन मच्छर उसे परेशान करता है।",
-  "Stickman टोपी पहनता है, लेकिन टोपी उसकी आँखों पर आ जाती है।",
-  "Stickman पानी पीने जाता है और गिलास हाथ से छूट जाता है।",
-  "Stickman अपनी परछाई के साथ नाचने लगता है।",
-  "Stickman सामान उठाने जाता है, लेकिन सामान उससे भारी निकलता है।",
-  "Stickman अपनी गलती छिपाने जाता है और एक नई मुसीबत में फँस जाता है।"
+  let storyStart = [
+  "Stickman सुबह उठकर चाय बनाने जाता है।",
+  "Stickman आज घर की सफाई करने का फैसला करता है।",
+  "Stickman आराम से खाना खाने बैठता है।",
+  "Stickman बाहर जाने के लिए तैयार होता है।",
+  "Stickman अपना कमरा ठीक करने लगता है।"
+];
+
+let storyTrouble = [
+  "अचानक कुर्सी पीछे खिसक जाती है और वह गिरते-गिरते बचता है।",
+  "मक्खी भगाने के चक्कर में उसका सारा सामान गिर जाता है।",
+  "आईने में अपनी परछाई देखकर वह डर जाता है।",
+  "दरवाजा खोलने की कोशिश में वह बार-बार गलत दिशा में खींचता है।",
+  "फर्श पर फिसलकर वह दूर जा पहुँचता है।",
+  "फोन उठाने जाता है, लेकिन फोन बार-बार दूर खिसक जाता है।",
+  "मच्छर उसे सोने नहीं देता और वह परेशान हो जाता है।",
+  "उसकी टोपी आँखों पर आ जाती है और उसे कुछ दिखाई नहीं देता।"
+];
+
+let storyEnding = [
+  "आखिर में उसकी अपनी ही चाल उस पर उलटी पड़ जाती है।",
+  "वह जीतने की खुशी मनाता है, लेकिन फिर खुद ही गिर जाता है।",
+  "वह मुसीबत से बच जाता है, मगर उसका सामान बिखरा रह जाता है।",
+  "वह सब ठीक समझकर मुस्कुराता है, तभी एक नई मुसीबत आ जाती है।",
+  "आखिर में वह थककर बैठ जाता है और खुद पर हँसने लगता है।"
 ];
 
   let story = "<h3>" + title + "</h3>";
 
-  let shuffledEvents = [...events];
-
-for(let i = shuffledEvents.length - 1; i > 0; i--){
-  let j = Math.floor(Math.random() * (i + 1));
-
-  [shuffledEvents[i], shuffledEvents[j]] =
-  [shuffledEvents[j], shuffledEvents[i]];
+  function pickRandom(list){
+  return list[Math.floor(Math.random() * list.length)];
 }
 
-shuffledEvents.forEach(function(event, index){
-    story += "<p>सीन " + (index + 1) + ": " + event + "</p>";
-  });
+let selectedStart = pickRandom(storyStart);
+let selectedTrouble = pickRandom(storyTrouble);
+let selectedEnding = pickRandom(storyEnding);
+
+story += "<h4>सीन 1: कहानी की शुरुआत</h4>";
+story += "<p>" + selectedStart + "</p>";
+
+story += "<h4>सीन 2: मजेदार मुसीबत</h4>";
+story += "<p>" + selectedTrouble + "</p>";
+
+story += "<h4>सीन 3: मजेदार अंत</h4>";
+story += "<p>" + selectedEnding + "</p>";
 
   document.getElementById("storyOutput").innerHTML = story;
 }
