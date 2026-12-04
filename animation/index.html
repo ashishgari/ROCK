@@ -240,7 +240,11 @@ ctx.fill();
     ctx.fill();
       }
     
-
+// शरीर को साइड में घुमाने का प्रभाव
+ctx.save();
+ctx.translate(headX,220+bounce);
+ctx.scale(1-turnFace*0.65,1);
+ctx.translate(-headX,-(220+bounce));
     // हाथों की स्थिर लंबाई और प्राकृतिक मूवमेंट
 
 let armMove=comedyWalk?Math.sin(step*2)*0.3:Math.sin(step*3)*0.08;
@@ -373,7 +377,7 @@ ctx.arc(headX,195+bounce,2,0,Math.PI*2);
 ctx.fill();
 
     }
-    ctx.restore();
+    
 // बिना क्रॉस किए पैरों का डांस
 ctx.beginPath();
 ctx.lineWidth=6;
