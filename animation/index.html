@@ -262,8 +262,8 @@ let lowerArm=25;
 
 
 // कोहनी और कलाई के अलग-अलग कोण
-    let leftElbowAngle=laugh?-0.55:-0.75+armMove;
-let rightElbowAngle=laugh?0.55:0.75-armMove;
+    let leftElbowAngle=laugh?-0.55:-0.75+armMove+turnFace*0.75;
+let rightElbowAngle=laugh?0.55:0.75-armMove-turnFace*0.75;
 
 let leftWristAngle=laugh?1.1+laughMove*0.03:leftElbowAngle;
 let rightWristAngle=laugh?-1.1-laughMove*0.03:rightElbowAngle;
