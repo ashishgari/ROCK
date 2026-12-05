@@ -91,16 +91,17 @@ let selectedStart = title.includes("कुर्सी")
   : pickRandom(storyStart);
   let extraTrouble1 = pickRandom(storyTrouble);
 let extraTrouble2 = pickRandom(storyTrouble);
-let selectedTrouble1 = pickRandom(
-  title.includes("कुर्सी") ? chairStory :
-  title.includes("चाय") ? teaStory :
-  storyTrouble
-);
-let selectedTrouble2 = pickRandom(
-  title.includes("कुर्सी") ? chairStory :
-  title.includes("चाय") ? teaStory :
-  storyTrouble
-);
+let selectedTrouble1 = title.includes("चाय")
+  ? teaStory[1]
+  : pickRandom(
+      title.includes("कुर्सी") ? chairStory : storyTrouble
+    );
+
+let selectedTrouble2 = title.includes("चाय")
+  ? teaStory[3]
+  : pickRandom(
+      title.includes("कुर्सी") ? chairStory : storyTrouble
+    );
 let selectedEnding = title.includes("कुर्सी")
   ? "आखिर में Stickman कुर्सी को पकड़ने में सफल हो जाता है, लेकिन बैठते ही कुर्सी उसे हवा में उछाल देती है!"
   : title.includes("चाय")
