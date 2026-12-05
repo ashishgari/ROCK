@@ -224,7 +224,8 @@ let headX=200;
    headX+=shake; 
     headX+=slipMove;
     headX+=walkMove;
-
+let teaJump=storyAnimationAction==="tea"?Math.abs(Math.sin(step*0.5))*12:0;
+    
   let headY=120-teaJump;
     let calmStand=fallPhase>=78&&fallPhase<130;
 let reaction=Math.floor(step/20)%3;
@@ -236,7 +237,7 @@ let dance=comedyWalk?-Math.sin(step*2)*0.6:calmStand?0:Math.sin(step*3);
 
 let bounce=laugh?Math.abs(Math.sin(step*2))*4:calmStand?0:Math.abs(Math.sin(step*3))*3;
     let jump=(reaction===2)?Math.abs(Math.sin(step*0.5))*4:0;
-    let teaJump=storyAnimationAction==="tea"?Math.abs(Math.sin(step*0.5))*12:0;
+  
     ctx.save();
 ctx.translate(headX,220+bounce);
 ctx.rotate(fall*Math.PI/2);
