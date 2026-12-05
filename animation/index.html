@@ -28,6 +28,7 @@ canvas{background:#d9efff;width:95%;max-width:600px;border-radius:12px}
   <div id="storyOutput"></div>
   </div>
   <script>
+    let storyAnimationAction = "idle";
 function generateStory(){
 
   let title = document.getElementById("storyTitle").value.trim();
@@ -97,6 +98,7 @@ let storyEnding = [
   function pickRandom(list){
   return list[Math.floor(Math.random() * list.length)];
 }
+  storyAnimationAction = "idle";
 let selectedStart = title.includes("कुर्सी")
   ? "Stickman को एक जादुई कुर्सी दिखाई देती है।"
   : title.includes("चाय")
@@ -125,6 +127,9 @@ let selectedEnding = title.includes("कुर्सी")
   : title.includes("चाय")
   ? "आखिर में Stickman चाय पीने जाता है, लेकिन पूरी चाय उसके सिर पर गिर जाती है!"
   : pickRandom(storyEnding);
+  if(title.includes("चाय")){
+  storyAnimationAction = "tea";
+  }
   let selectedAction1 = title.includes("चाय")
   ? teaActions[0]
   : title.includes("कुर्सी")
@@ -231,6 +236,7 @@ let dance=comedyWalk?-Math.sin(step*2)*0.6:calmStand?0:Math.sin(step*3);
 
 let bounce=laugh?Math.abs(Math.sin(step*2))*4:calmStand?0:Math.abs(Math.sin(step*3))*3;
     let jump=(reaction===2)?Math.abs(Math.sin(step*0.5))*4:0;
+    let teaJump=storyAnimationAction==="tea"?Math.abs(Math.sin(step*0.5))*12:0;
     ctx.save();
 ctx.translate(headX,220+bounce);
 ctx.rotate(fall*Math.PI/2);
@@ -409,8 +415,10 @@ ctx.fill();
 // शरीर को साइड में घुमाने का प्रभाव
 ctx.save();
 ctx.translate(headX,220+bounce);
+    ctx.translate(0,-teaJump);
 ctx.scale(1-turnFace*0.25,1);
 ctx.translate(-headX,-(220+bounce));
+    
     // हाथों की स्थिर लंबाई और प्राकृतिक मूवमेंट
 
 let armMove=comedyWalk?Math.sin(step*2)*0.3:Math.sin(step*3)*0.08;
