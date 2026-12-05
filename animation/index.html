@@ -83,14 +83,12 @@ let storyEnding = [
   function pickRandom(list){
   return list[Math.floor(Math.random() * list.length)];
 }
-
 let selectedStart = title.includes("कुर्सी")
   ? "Stickman को एक जादुई कुर्सी दिखाई देती है।"
   : title.includes("चाय")
   ? "Stickman सुबह-सुबह चाय बनाने का फैसला करता है।"
   : pickRandom(storyStart);
-  let extraTrouble1 = pickRandom(storyTrouble);
-let extraTrouble2 = pickRandom(storyTrouble);
+
 let selectedTrouble1 = title.includes("चाय")
   ? teaStory[1]
   : title.includes("कुर्सी")
@@ -102,16 +100,7 @@ let selectedTrouble2 = title.includes("चाय")
   : title.includes("कुर्सी")
   ? chairStory[1]
   : pickRandom(storyTrouble);
-  ? teaStory[1]
-  : pickRandom(
-      title.includes("कुर्सी") ? chairStory : storyTrouble
-    );
 
-let selectedTrouble2 = title.includes("चाय")
-  ? teaStory[3]
-  : pickRandom(
-      title.includes("कुर्सी") ? chairStory : storyTrouble
-    );
 let selectedEnding = title.includes("कुर्सी")
   ? "आखिर में Stickman कुर्सी को पकड़ने में सफल हो जाता है, लेकिन बैठते ही कुर्सी उसे हवा में उछाल देती है!"
   : title.includes("चाय")
