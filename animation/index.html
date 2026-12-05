@@ -100,6 +100,11 @@ let selectedTrouble2 = title.includes("चाय")
   : title.includes("कुर्सी")
   ? chairStory[1]
   : pickRandom(storyTrouble);
+  let selectedTrouble3 = title.includes("चाय")
+  ? teaStory[2]
+  : title.includes("कुर्सी")
+  ? chairStory[2]
+  : pickRandom(storyTrouble);
 
 let selectedEnding = title.includes("कुर्सी")
   ? "आखिर में Stickman कुर्सी को पकड़ने में सफल हो जाता है, लेकिन बैठते ही कुर्सी उसे हवा में उछाल देती है!"
@@ -116,7 +121,10 @@ story += "<p>" + selectedTrouble1 + "</p>";
 story += "<h4>सीन 3: दूसरी मुसीबत</h4>";
 story += "<p>" + selectedTrouble2 + "</p>";
 
-story += "<h4>सीन 4: मजेदार अंत</h4>";
+story += "<h4>सीन 4: तीसरी मुसीबत</h4>";
+story += "<p>" + selectedTrouble3 + "</p>";
+
+story += "<h4>सीन 5: मजेदार अंत</h4>";
 story += "<p>" + selectedEnding + "</p>";
 
   document.getElementById("storyOutput").innerHTML = story;
