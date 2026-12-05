@@ -225,7 +225,7 @@ let headX=200;
     headX+=slipMove;
     headX+=walkMove;
 
-    let headY=120;
+  let headY=120-teaJump;
     let calmStand=fallPhase>=78&&fallPhase<130;
 let reaction=Math.floor(step/20)%3;
 let laugh=reaction===0;
@@ -575,6 +575,7 @@ ctx.lineTo(headX-27+swingLeg-slip*25+legTurn*15,270-liftLeft);
 ctx.moveTo(headX+7-legTurn*5,220+bounce);
 ctx.lineTo(headX+27-legTurn*15,245+bounce-liftRight);
 ctx.lineTo(headX+27-swingLeg+slip*25-legTurn*15,270-liftRight);
+
 // बायाँ जूता
 ctx.moveTo(headX-27+swingLeg-slip*25+legTurn*15,270-liftLeft);
 ctx.lineTo(headX-40+swingLeg-slip*25+legTurn*15,274-liftLeft);
@@ -584,7 +585,8 @@ ctx.lineTo(headX-38+swingLeg-slip*25+legTurn*15,277-liftLeft);
 ctx.moveTo(headX+27-swingLeg+slip*25-legTurn*15,270-liftRight);
 ctx.lineTo(headX+40-swingLeg+slip*25-legTurn*15,274-liftRight);
 ctx.lineTo(headX+38-swingLeg+slip*25-legTurn*15,277-liftRight);
-ctx.stroke();
+
+ctx.stroke();l
 ctx.restore();
 ctx.restore();
 ctx.restore();
