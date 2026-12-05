@@ -44,6 +44,13 @@ function generateStory(){
   "Stickman कुर्सी पर बैठकर आराम करना चाहता है, लेकिन कुर्सी उछलने लगती है।",
   "Stickman कुर्सी को रोकने की कोशिश करता है और खुद ही जमीन पर गिर जाता है।"
 ];
+  let teaStory = [
+  "Stickman चाय बनाने के लिए केतली में पानी डालता है।",
+  "चाय उबलकर बाहर गिरने लगती है और Stickman घबरा जाता है।",
+  "Stickman चाय का कप उठाता है, लेकिन कप उसके हाथ से फिसल जाता है।",
+  "Stickman चाय पीने बैठता है, लेकिन चाय बहुत गर्म होती है।",
+  "Stickman चाय को ठंडा करने के लिए फूँक मारता है और चाय उसके चेहरे पर उड़ जाती है।"
+];
 
 let storyStart = [
   "Stickman सुबह उठकर चाय बनाने जाता है।",
@@ -79,17 +86,25 @@ let storyEnding = [
 
 let selectedStart = title.includes("कुर्सी")
   ? "Stickman को एक जादुई कुर्सी दिखाई देती है।"
+  : title.includes("चाय")
+  ? "Stickman सुबह-सुबह चाय बनाने का फैसला करता है।"
   : pickRandom(storyStart);
   let extraTrouble1 = pickRandom(storyTrouble);
 let extraTrouble2 = pickRandom(storyTrouble);
 let selectedTrouble1 = pickRandom(
-  title.includes("कुर्सी") ? chairStory : storyTrouble
+  title.includes("कुर्सी") ? chairStory :
+  title.includes("चाय") ? teaStory :
+  storyTrouble
 );
 let selectedTrouble2 = pickRandom(
-  title.includes("कुर्सी") ? chairStory : storyTrouble
+  title.includes("कुर्सी") ? chairStory :
+  title.includes("चाय") ? teaStory :
+  storyTrouble
 );
 let selectedEnding = title.includes("कुर्सी")
   ? "आखिर में Stickman कुर्सी को पकड़ने में सफल हो जाता है, लेकिन बैठते ही कुर्सी उसे हवा में उछाल देती है!"
+  : title.includes("चाय")
+  ? "आखिर में Stickman चाय पीने जाता है, लेकिन पूरी चाय उसके सिर पर गिर जाती है!"
   : pickRandom(storyEnding);
 
 story += "<h4>सीन 1: कहानी की शुरुआत</h4>";
