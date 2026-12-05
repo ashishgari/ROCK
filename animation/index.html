@@ -93,6 +93,16 @@ let selectedStart = title.includes("कुर्सी")
 let extraTrouble2 = pickRandom(storyTrouble);
 let selectedTrouble1 = title.includes("चाय")
   ? teaStory[1]
+  : title.includes("कुर्सी")
+  ? chairStory[0]
+  : pickRandom(storyTrouble);
+
+let selectedTrouble2 = title.includes("चाय")
+  ? teaStory[3]
+  : title.includes("कुर्सी")
+  ? chairStory[1]
+  : pickRandom(storyTrouble);
+  ? teaStory[1]
   : pickRandom(
       title.includes("कुर्सी") ? chairStory : storyTrouble
     );
