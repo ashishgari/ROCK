@@ -44,6 +44,13 @@ function generateStory(){
   "Stickman कुर्सी पर बैठकर आराम करना चाहता है, लेकिन कुर्सी उछलने लगती है।",
   "Stickman कुर्सी को रोकने की कोशिश करता है और खुद ही जमीन पर गिर जाता है।"
 ];
+  let chairActions = [
+  "Stickman कुर्सी को देखकर हैरानी से आँखें बड़ी कर लेता है।",
+  "Stickman घूमती कुर्सी पर संतुलन बनाने की कोशिश करता है।",
+  "Stickman कुर्सी को पकड़ने के लिए उसके पीछे दौड़ता है।",
+  "Stickman उछलती कुर्सी से डरकर पीछे हट जाता है।",
+  "Stickman जमीन पर गिरकर कुछ देर हैरान बैठा रहता है।"
+];
  let teaStory = [
   "Stickman चाय बनाने के लिए केतली में पानी डालता है।",
   "चाय उबलकर बाहर गिरने लगती है और Stickman घबरा जाता है।",
@@ -51,6 +58,13 @@ function generateStory(){
   "Stickman चाय पीने बैठता है, लेकिन चाय बहुत गर्म होती है।",
   "Stickman चाय को ठंडा करने के लिए फूँक मारता है और चाय उसके चेहरे पर उड़ जाती है।"
 ]; 
+  let teaActions = [
+  "Stickman घबराकर पीछे की ओर उछलता है।",
+  "Stickman गर्म चाय देखकर अपना मुँह बनाता है।",
+  "Stickman कप पकड़ने के लिए तेजी से हाथ बढ़ाता है।",
+  "Stickman चाय गिरते देखकर हैरानी से उछल पड़ता है।",
+  "Stickman अपने सिर पर चाय गिरने के बाद स्तब्ध खड़ा रह जाता है।"
+];
 
 let storyStart = [
   "Stickman सुबह उठकर चाय बनाने जाता है।",
@@ -111,22 +125,55 @@ let selectedEnding = title.includes("कुर्सी")
   : title.includes("चाय")
   ? "आखिर में Stickman चाय पीने जाता है, लेकिन पूरी चाय उसके सिर पर गिर जाती है!"
   : pickRandom(storyEnding);
+  let selectedAction1 = title.includes("चाय")
+  ? teaActions[0]
+  : title.includes("कुर्सी")
+  ? chairActions[0]
+  : "";
+
+let selectedAction2 = title.includes("चाय")
+  ? teaActions[1]
+  : title.includes("कुर्सी")
+  ? chairActions[1]
+  : "";
+
+let selectedAction3 = title.includes("चाय")
+  ? teaActions[2]
+  : title.includes("कुर्सी")
+  ? chairActions[2]
+  : "";
+  let selectedAction4 = title.includes("चाय")
+  ? teaActions[3]
+  : title.includes("कुर्सी")
+  ? chairActions[3]
+  : "";
+
+let selectedAction5 = title.includes("चाय")
+  ? teaActions[4]
+  : title.includes("कुर्सी")
+  ? chairActions[4]
+  : "";
+
 
 story += "<h4>सीन 1: कहानी की शुरुआत</h4>";
 story += "<p>" + selectedStart + "</p>";
+story += "<p>🎭 " + selectedAction1 + "</p>";
 
 story += "<h4>सीन 2: पहली मुसीबत</h4>";
 story += "<p>" + selectedTrouble1 + "</p>";
+  story += "<p>🎭 " + selectedAction2 + "</p>";
 
 story += "<h4>सीन 3: दूसरी मुसीबत</h4>";
 story += "<p>" + selectedTrouble2 + "</p>";
+  story += "<p>🎭 " + selectedAction3 + "</p>";
 
 story += "<h4>सीन 4: तीसरी मुसीबत</h4>";
 story += "<p>" + selectedTrouble3 + "</p>";
+  story += "<p>🎭 " + selectedAction4 + "</p>";
 
 story += "<h4>सीन 5: मजेदार अंत</h4>";
 story += "<p>" + selectedEnding + "</p>";
-
+  story += "<p>🎭 " + selectedAction5 + "</p>";
   document.getElementById("storyOutput").innerHTML = story;
 }
   </script>
