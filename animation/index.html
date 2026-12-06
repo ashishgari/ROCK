@@ -20,7 +20,17 @@ canvas{background:#d9efff;width:95%;max-width:600px;border-radius:12px}
     id="storyTitle"
     placeholder="अपनी कॉमेडी कहानी का Title लिखें"
   >
+<label>कहानी कितने समय की हो?</label>
 
+<select id="storyDuration">
+  <option value="10">10 मिनट</option>
+  <option value="20">20 मिनट</option>
+  <option value="40" selected>40 मिनट</option>
+  <option value="60">1 घंटा</option>
+  <option value="120">2 घंटे</option>
+  <option value="180">3 घंटे</option>
+  <option value="240">4 घंटे</option>
+</select>
   <button onclick="generateStory()">
     कहानी बनाओ
   </button>
@@ -37,6 +47,7 @@ let storyAnimationAction = "idle";
 async function generateStory(){
 
   let title = document.getElementById("storyTitle").value.trim();
+  let duration = document.getElementById("storyDuration").value;
 
   if(title === ""){
     alert("पहले कहानी का Title लिखिए!");
@@ -52,7 +63,10 @@ async function generateStory(){
       headers: {
         "Content-Type": "text/plain;charset=utf-8"
       },
-      body: JSON.stringify({title: title})
+      body: JSON.stringify({
+  title: title,
+  duration: duration
+})
     });
 
     let data = await response.json();
