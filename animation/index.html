@@ -47,7 +47,7 @@ let storyAnimationAction = "idle";
 async function generateStory(){
 
   let title = document.getElementById("storyTitle").value.trim();
-  let duration = document.getElementById("storyDuration").value;
+  let duration = Number(document.getElementById("storyDuration").value);
 
   if(title === ""){
     alert("पहले कहानी का Title लिखिए!");
@@ -55,34 +55,96 @@ async function generateStory(){
   }
 
   let output = document.getElementById("storyOutput");
-  output.innerHTML = "⏳ ALIS AI आपकी कहानी लिख रही है...";
+  output.innerHTML = "";
+
+  let heading = document.createElement("h3");
+  heading.textContent = title;
+
+  let progress = document.createElement("p");
+  let storyText = document.createElement("pre");
+  storyText.style.whiteSpace = "pre-wrap";
+  storyText.style.textAlign = "left";
+
+  output.appendChild(heading);
+  output.appendChild(progress);
+  output.appendChild(storyText);
+
+  let totalParts = Math.ceil(duration / 5);
+  let allParts = [];
+  let previousSummary = "";
+  let previousEnding = "";
+  let continuationNote = "";
 
   try {
-    let response = await fetch(ALIS_STORY_API, {
-      method: "POST",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8"
-      },
-      body: JSON.stringify({
-  title: title,
-  duration: duration
-})
-    });
 
-    let data = await response.json();
+    for(let part = 1; part <= totalParts; part++){
 
-    if(data.error){
-      throw new Error(data.error);
+      progress.textContent =
+        "⏳ ALIS कहानी लिख रही है... Part " +
+        part + " / " + totalParts;
+
+      let response = await fetch(ALIS_STORY_API, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify({
+          title: title,
+          duration: duration,
+          part: part,
+          previousSummary: previousSummary,
+          previousEnding: previousEnding,
+          continuationNote: continuationNote
+        })
+      });
+
+      let data = await response.json();
+
+      if(data.error){
+        throw new Error(data.error);
+      }
+
+      if(!data.story){
+        throw new Error("AI ने कहानी का Part नहीं भेजा।");
+      }
+
+      allParts.push(
+        "\n\n========== PART " + part +
+        " ==========\n\n" + data.story
+      );
+
+      previousSummary =
+        data.summary_so_far || previousSummary;
+
+      previousEnding =
+        data.ending || previousEnding;
+
+      continuationNote =
+        data.continuation_note || "";
+
+      storyText.textContent = allParts.join("");
+
+      progress.textContent =
+        "✅ " + part + " / " + totalParts +
+        " Parts पूरे हुए।";
     }
 
-    output.innerHTML =
-      "<h3>" + title + "</h3><pre style='white-space:pre-wrap;text-align:left'>" +
-      data.story + "</pre>";
+    progress.textContent =
+      "🎉 ALIS की कहानी के सभी Parts तैयार हो गए!";
 
     storyAnimationAction = "idle";
 
   } catch(error) {
-    output.innerHTML = "कहानी बनाने में समस्या: " + error.message;
+
+    progress.textContent =
+      "⚠️ कहानी बीच में रुक गई।";
+
+    let errorMessage = document.createElement("p");
+    errorMessage.textContent =
+      "समस्या: " + error.message +
+      " अब तक बने Parts ऊपर सुरक्षित दिखाई दे रहे हैं।";
+
+    output.appendChild(errorMessage);
   }
 }
     
