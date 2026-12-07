@@ -589,6 +589,24 @@ animate();
 
   <img id="alisEditedImage" style="display:none;width:100%;max-width:500px;border-radius:12px;">
 </div>
+  <script>
+document.getElementById("alisEditUpload").addEventListener("change", function() {
+  const file = this.files[0];
+  const preview = document.getElementById("alisEditPreview");
+  const status = document.getElementById("alisEditStatus");
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    status.textContent = "कृपया फोटो फाइल चुनें।";
+    return;
+  }
+
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+  status.textContent = "✅ आपकी फोटो चुन ली गई है।";
+});
+  </script>
   
 <!-- ALIS IMAGE GENERATOR -->
 <div id="alisImageGenerator" style="padding:15px;margin:20px auto;max-width:600px;background:#1c2b50;border-radius:12px;">
