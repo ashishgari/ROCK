@@ -563,7 +563,73 @@ requestAnimationFrame(animate);
 
 }
 animate();
+  
+<!-- ALIS IMAGE GENERATOR -->
+<div id="alisImageGenerator" style="padding:15px;margin:20px auto;max-width:600px;background:#1c2b50;border-radius:12px;">
+  <h2>🎨 ALIS Image Generator</h2>
 
+  <input id="alisImagePrompt"
+    type="text"
+    placeholder="बताइए कैसी तस्वीर बनानी है?"
+    style="width:90%;padding:12px;border-radius:8px;">
+
+  <br><br>
+
+  <button id="alisGenerateImage"
+    style="padding:12px 22px;background:#168cff;color:white;border:0;border-radius:8px;">
+    तस्वीर बनाओ
+  </button>
+
+  <p id="alisImageStatus"></p>
+
+  <img id="alisGeneratedImage"
+    style="display:none;width:100%;max-width:500px;border-radius:12px;">
+</div>
+
+<script>
+document.getElementById("alisGenerateImage").addEventListener("click", async function() {
+  const prompt = document.getElementById("alisImagePrompt").value.trim();
+  const status = document.getElementById("alisImageStatus");
+  const image = document.getElementById("alisGeneratedImage");
+
+  if (!prompt) {
+    status.textContent = "पहले तस्वीर का विवरण लिखिए।";
+    return;
+  }
+
+  status.textContent = "⏳ ALIS तस्वीर बना रही है...";
+  image.style.display = "none";
+  this.disabled = true;
+
+  try {
+    const response = await fetch(
+      "https://alis-image-generator.gariashish61.workers.dev/",
+      {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({prompt: prompt})
+      }
+    );
+
+    if (!response.ok) {
+      const error = await response.json();
+      throw new Error(error.error || "Image generation failed");
+    }
+
+    const blob = await response.blob();
+    image.src = URL.createObjectURL(blob);
+    image.style.display = "block";
+    status.textContent = "✅ आपकी तस्वीर तैयार है!";
+
+  } catch(error) {
+    status.textContent = "⚠️ समस्या: " + error.message;
+  }
+
+  this.disabled = false;
+});
 </script>
+  
+
+
 </body>
 </html>
