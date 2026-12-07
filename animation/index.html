@@ -585,6 +585,11 @@ animate();
 
   <img id="alisGeneratedImage"
     style="display:none;width:100%;max-width:500px;border-radius:12px;">
+  <a id="alisDownloadImage"
+  download="ALIS-Image.png"
+  style="display:none;background:#16a34a;color:white;padding:12px 22px;border-radius:8px;text-decoration:none;margin:15px;">
+  ⬇️ तस्वीर डाउनलोड करें
+  </a>
 </div>
 
 <script>
@@ -592,6 +597,7 @@ document.getElementById("alisGenerateImage").addEventListener("click", async fun
   const prompt = document.getElementById("alisImagePrompt").value.trim();
   const status = document.getElementById("alisImageStatus");
   const image = document.getElementById("alisGeneratedImage");
+  const downloadLink = document.getElementById("alisDownloadImage");
 
   if (!prompt) {
     status.textContent = "पहले तस्वीर का विवरण लिखिए।";
@@ -619,6 +625,8 @@ document.getElementById("alisGenerateImage").addEventListener("click", async fun
 
     const blob = await response.blob();
     image.src = URL.createObjectURL(blob);
+    downloadLink.href = image.src;
+downloadLink.style.display = "inline-block";
     image.style.display = "block";
     status.textContent = "✅ आपकी तस्वीर तैयार है!";
 
