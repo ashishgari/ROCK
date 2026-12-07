@@ -564,6 +564,31 @@ requestAnimationFrame(animate);
 }
 animate();
   </script>
+  <!-- ALIS AI PHOTO EDITING STUDIO -->
+<div id="alisPhotoStudio" style="padding:15px;margin:20px auto;max-width:600px;background:#1c2b50;border-radius:12px;color:white;">
+  <h2>📸 ALIS AI Photo Editing Studio</h2>
+  <p>अपनी फोटो अपलोड करें और बताएं क्या बदलाव करना है।</p>
+
+  <input type="file" id="alisEditUpload" accept="image/*">
+
+  <br><br>
+
+  <img id="alisEditPreview" style="display:none;width:100%;max-width:450px;border-radius:12px;">
+
+  <br><br>
+
+  <textarea id="alisEditPrompt" placeholder="जैसे: मुझे बाहुबली जैसा योद्धा बना दो..." style="width:95%;height:85px;padding:10px;border-radius:8px;"></textarea>
+
+  <br><br>
+
+  <button id="alisEditButton" style="padding:12px 22px;background:#168cff;color:white;border:0;border-radius:8px;">
+    ✨ फोटो में बदलाव करो
+  </button>
+
+  <p id="alisEditStatus"></p>
+
+  <img id="alisEditedImage" style="display:none;width:100%;max-width:500px;border-radius:12px;">
+</div>
   
 <!-- ALIS IMAGE GENERATOR -->
 <div id="alisImageGenerator" style="padding:15px;margin:20px auto;max-width:600px;background:#1c2b50;border-radius:12px;">
