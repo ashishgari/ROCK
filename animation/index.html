@@ -760,6 +760,18 @@ downloadLink.style.display = "inline-block";
   <p style="text-align:center;">अपनी कल्पना को वीडियो में बदलें</p>
 
   <h3>🎥 Text to Video</h3>
+  
+<h3>🖼️ Image to Video</h3>
+
+<p>मोबाइल से तस्वीर चुनें</p>
+<input type="file" id="alisImageInput" accept="image/*"
+  style="width:100%;padding:12px;background:white;color:black;border-radius:8px;">
+
+<img id="alisImagePreview"
+  style="display:none;width:100%;margin-top:10px;border-radius:10px;">
+
+<p id="alisImageStatus"></p>
+  
 
   <textarea id="alisVideoPrompt"
     placeholder="बताइए कैसा वीडियो बनाना है..."
@@ -810,6 +822,19 @@ document.getElementById("alisLocalVideo").addEventListener("change", function() 
     status.textContent = "✅ आपका वीडियो ALIS में तैयार है!";
   }
 });
+  
+document.getElementById("alisImageInput").addEventListener("change", function() {
+  const file = this.files[0];
+  const preview = document.getElementById("alisImagePreview");
+  const status = document.getElementById("alisImageStatus");
+
+  if (file) {
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+    status.textContent = "✅ तस्वीर ALIS में तैयार है!";
+  }
+});
+  
 </script>
   
 
