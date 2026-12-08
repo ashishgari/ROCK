@@ -751,19 +751,47 @@ downloadLink.style.display = "inline-block";
   
 
 
+
+  
 <!-- ALIS AI MOVIE STUDIO -->
-<div id="alisMovieStudio" style="padding:18px;margin:20px auto;max-width:600px;background:#172747;border-radius:14px;color:white;text-align:center;">
-  <h2>🎬 ALIS AI Movie Studio</h2>
-  <p>आपकी कल्पना से आपकी अपनी फिल्म!</p>
-  <button style="padding:12px 20px;background:#168cff;color:white;border:0;border-radius:8px;">
-    🎥 Text to Video
+<div id="alisMovieStudio" style="padding:18px;margin:20px auto;max-width:600px;background:#172747;border-radius:14px;color:white;">
+
+  <h2 style="text-align:center;">🎬 ALIS AI Movie Studio</h2>
+  <p style="text-align:center;">अपनी कल्पना को वीडियो में बदलें</p>
+
+  <h3>🎥 Text to Video</h3>
+
+  <textarea id="alisVideoPrompt"
+    placeholder="बताइए कैसा वीडियो बनाना है..."
+    style="width:95%;height:100px;padding:10px;border-radius:8px;"></textarea>
+
+  <p>वीडियो की अवधि</p>
+  <select id="alisVideoDuration" style="width:100%;padding:12px;border-radius:8px;">
+    <option value="5">5 सेकंड</option>
+    <option value="10">10 सेकंड</option>
+    <option value="30">30 सेकंड</option>
+    <option value="60">60 सेकंड</option>
+    <option value="custom">इससे अधिक (बाद में)</option>
+  </select>
+
+  <p>वीडियो का अनुपात</p>
+  <select id="alisVideoRatio" style="width:100%;padding:12px;border-radius:8px;">
+    <option value="16:9">16:9 - YouTube</option>
+    <option value="9:16">9:16 - Shorts / Reels</option>
+    <option value="1:1">1:1 - Square</option>
+  </select>
+
+  <br><br>
+
+  <button id="alisGenerateVideo"
+    style="width:100%;padding:14px;background:#168cff;color:white;border:0;border-radius:8px;font-size:16px;">
+    🎬 Generate Video
   </button>
-  <button style="padding:12px 20px;background:#168cff;color:white;border:0;border-radius:8px;margin-top:10px;">
-    🖼️ Image to Video
-  </button>
-  <button style="padding:12px 20px;background:#168cff;color:white;border:0;border-radius:8px;margin-top:10px;">
-    📖 Story to Video
-  </button>
+
+  <p id="alisVideoStatus"></p>
+  <video id="alisVideoOutput" controls
+    style="display:none;width:100%;border-radius:10px;"></video>
+
 </div>
   
 </body>
