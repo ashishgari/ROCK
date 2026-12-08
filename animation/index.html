@@ -838,7 +838,7 @@ document.getElementById("alisLocalVideo").addEventListener("change", function() 
 document.getElementById("alisImageInput").addEventListener("change", function() {
   const file = this.files[0];
   const preview = document.getElementById("alisImagePreview");
-  const status = document.getElementById("alisImageStatus");
+  const status = document.getElementById("alisImageToVideoStatus")
 
   if (file) {
     preview.src = URL.createObjectURL(file);
@@ -849,7 +849,7 @@ document.getElementById("alisImageInput").addEventListener("change", function() 
   
 document.getElementById("alisImageGenerate").addEventListener("click", function() {
   const image = document.getElementById("alisImageInput").files[0];
-  const prompt = document.getElementById("alisImagePrompt").value.trim();
+ const prompt = document.getElementById("alisImageToVideoPrompt").value.trim();
   const status = document.getElementById("alisImageVideoStatus");
 
   if (!image) {
