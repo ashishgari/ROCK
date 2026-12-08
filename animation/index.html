@@ -847,6 +847,24 @@ document.getElementById("alisImageInput").addEventListener("change", function() 
   }
 });
   
+document.getElementById("alisImageGenerate").addEventListener("click", function() {
+  const image = document.getElementById("alisImageInput").files[0];
+  const prompt = document.getElementById("alisImagePrompt").value.trim();
+  const status = document.getElementById("alisImageVideoStatus");
+
+  if (!image) {
+    status.textContent = "पहले तस्वीर चुनिए।";
+    return;
+  }
+
+  if (!prompt) {
+    status.textContent = "बताइए तस्वीर में क्या गतिविधि चाहिए।";
+    return;
+  }
+
+  status.textContent = "✅ तस्वीर और Prompt तैयार हैं। AI वीडियो API कनेक्शन बाकी है।";
+});
+  
 </script>
   
 
