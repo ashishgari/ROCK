@@ -788,9 +788,30 @@ downloadLink.style.display = "inline-block";
     🎬 Generate Video
   </button>
 
+  <h3>📁 मोबाइल से अपना वीडियो चुनें</h3>
+  <input type="file" id="alisLocalVideo" accept="video/*"
+    style="width:100%;padding:12px;background:white;color:black;border-radius:8px;">
+
+  <p id="alisLocalVideoStatus"></p>
+  
   <p id="alisVideoStatus"></p>
   <video id="alisVideoOutput" controls
     style="display:none;width:100%;border-radius:10px;"></video>
+  
+<script>
+document.getElementById("alisLocalVideo").addEventListener("change", function() {
+  const file = this.files[0];
+  const video = document.getElementById("alisVideoOutput");
+  const status = document.getElementById("alisLocalVideoStatus");
+
+  if (file) {
+    video.src = URL.createObjectURL(file);
+    video.style.display = "block";
+    status.textContent = "✅ आपका वीडियो ALIS में तैयार है!";
+  }
+});
+</script>
+  
 
 </div>
   
