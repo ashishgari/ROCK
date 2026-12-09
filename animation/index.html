@@ -762,6 +762,17 @@ downloadLink.style.display = "inline-block";
   <h3>🎥 Text to Video</h3>
   
 <h3>🖼️ Image to Video</h3>
+  <textarea id="alisImageToVideoPrompt"
+placeholder="तस्वीर में क्या होता हुआ दिखाना चाहते हैं?..."
+style="width:95%;height:90px;padding:10px;border-radius:8px;margin-top:10px;"></textarea>
+
+<button id="alisImageGenerate"
+style="width:100%;padding:14px;background:#16a34a;color:white;border:0;border-radius:8px;margin-top:10px;">
+🎬 तस्वीर से वीडियो बनाओ
+</button>
+
+<p id="alisImageToVideoStatus"></p>
+<p id="alisImageVideoStatus"></p>
 
 <p>मोबाइल से तस्वीर चुनें</p>
 <input type="file" id="alisImageInput" accept="image/*"
@@ -770,7 +781,7 @@ downloadLink.style.display = "inline-block";
 <img id="alisImagePreview"
   style="display:none;width:100%;margin-top:10px;border-radius:10px;">
 
-<p id="alisImageStatus"></p>
+
   
 <textarea id="alisImageToVideoPrompt"
   placeholder="तस्वीर में क्या होता हुआ दिखाना चाहते हैं?..."
