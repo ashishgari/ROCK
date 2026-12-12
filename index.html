@@ -173,7 +173,19 @@ select {
 👥 ग्राहक खोजें
   </button>
 </div>
+<div style="background:#263b55;padding:12px;border-radius:10px;margin-top:15px;">
+  <h3>💰 AI Earning Calculator</h3>
 
+  <input id="earningClients" type="number" min="0" placeholder="ग्राहकों की संख्या" style="width:100%;padding:10px;box-sizing:border-box;margin-bottom:10px;">
+
+  <input id="earningPrice" type="number" min="0" placeholder="एक ग्राहक से कीमत ₹" style="width:100%;padding:10px;box-sizing:border-box;">
+
+  <button onclick="calculateEarning()" style="width:100%;padding:12px;margin-top:10px;background:#16a085;color:white;border:0;border-radius:8px;">
+  🧮 कमाई की गणना करें
+  </button>
+
+  <p id="earningResult">यहाँ कमाई का अनुमान दिखेगा।</p>
+</div>
 <script>
 function openWorkFinder() {
   document.getElementById("alisWorkFinder").style.display = "block";
@@ -189,6 +201,20 @@ function searchWork() {
     encodeURIComponent(keyword + " freelance jobs clients");
   window.open(url, "_blank");
 }
+  function calculateEarning() {
+  var clients = Number(document.getElementById("earningClients").value);
+  var price = Number(document.getElementById("earningPrice").value);
+
+  if (clients <= 0 || price <= 0) {
+    alert("ग्राहकों की संख्या और कीमत सही भरें।");
+    return;
+  }
+
+  var total = clients * price;
+
+  document.getElementById("earningResult").innerText =
+    "💰 संभावित कुल कमाई: ₹" + total.toLocaleString("en-IN");
+  }
 </script>
   </div>
 <div id="alisOrb"></div>
