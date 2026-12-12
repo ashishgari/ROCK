@@ -158,6 +158,35 @@ select {
   <div id="alisEarningStudio" style="background:#202a46;color:white;padding:15px;border-radius:15px;margin:20px 0;">
 <h2>💰 ALIS AI Earning Studio</h2>
 <p>आपका डिजिटल कमाई केंद्र</p>
+    <button onclick="openWorkFinder()" style="width:100%;padding:12px;background:#16a085;color:white;border:0;border-radius:10px;font-size:17px;margin-top:10px;">
+💼 AI Work Finder – काम खोजें
+</button>
+
+<div id="alisWorkFinder" style="display:none;background:#17213a;padding:12px;border-radius:10px;margin-top:12px;">
+  <h3>💼 AI Work Finder</h3>
+  <p>तुम कौन-सा काम खोजना चाहते हो?</p>
+  <input id="workKeyword" placeholder="जैसे: Video Editing, Poster Design" style="width:100%;padding:10px;box-sizing:border-box;">
+  <button onclick="searchWork()" style="width:100%;padding:10px;margin-top:10px;">
+  🔎 ऑनलाइन काम खोजें
+  </button>
+</div>
+
+<script>
+function openWorkFinder() {
+  document.getElementById("alisWorkFinder").style.display = "block";
+}
+
+function searchWork() {
+  var keyword = document.getElementById("workKeyword").value.trim();
+  if (!keyword) {
+    alert("पहले काम का नाम लिखो।");
+    return;
+  }
+  var url = "https://www.google.com/search?q=" +
+    encodeURIComponent(keyword + " freelance jobs clients");
+  window.open(url, "_blank");
+}
+</script>
   </div>
 <div id="alisOrb"></div>
   <div id="conversationBox" style="
