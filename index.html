@@ -186,6 +186,19 @@ select {
 
   <p id="earningResult">यहाँ कमाई का अनुमान दिखेगा।</p>
 </div>
+    <div style="background:#263b55;padding:12px;border-radius:10px;margin-top:15px;">
+  <h3>✍️ AI Client Proposal Writer</h3>
+
+  <input id="proposalService" placeholder="कौन-सी सेवा देते हो? जैसे Video Editing" style="width:100%;padding:10px;box-sizing:border-box;">
+
+  <textarea id="proposalDetails" placeholder="अपने काम के बारे में कुछ बताओ..." style="width:100%;padding:10px;box-sizing:border-box;margin-top:10px;"></textarea>
+
+  <button onclick="generateProposal()" style="width:100%;padding:12px;margin-top:10px;background:#8e44ad;color:white;border:0;border-radius:8px;">
+  ✍️ प्रस्ताव तैयार करें
+  </button>
+
+  <textarea id="proposalResult" placeholder="तुम्हारा प्रस्ताव यहाँ दिखाई देगा..." style="width:100%;padding:10px;box-sizing:border-box;margin-top:10px;" rows="7" readonly></textarea>
+    </div>
 <script>
 function openWorkFinder() {
   document.getElementById("alisWorkFinder").style.display = "block";
@@ -214,6 +227,25 @@ function searchWork() {
 
   document.getElementById("earningResult").innerText =
     "💰 संभावित कुल कमाई: ₹" + total.toLocaleString("en-IN");
+  }
+  function generateProposal() {
+  var service = document.getElementById("proposalService").value.trim();
+  var details = document.getElementById("proposalDetails").value.trim();
+
+  if (!service || !details) {
+    alert("कृपया सेवा और अपने काम की जानकारी भरें।");
+    return;
+  }
+
+  var proposal =
+    "नमस्ते!\n\n" +
+    "मैं " + service + " की सेवा प्रदान करता हूँ।\n\n" +
+    details + "\n\n" +
+    "मैं आपके प्रोजेक्ट को पूरी मेहनत और जिम्मेदारी से पूरा करने का प्रयास करूँगा।\n\n" +
+    "यदि आप इच्छुक हैं, तो कृपया मुझसे संपर्क करें।\n\n" +
+    "धन्यवाद!";
+
+  document.getElementById("proposalResult").value = proposal;
   }
 </script>
   </div>
