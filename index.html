@@ -737,17 +737,21 @@ if (
     return;
   }
 
-  if (text.includes("गूगल") || text.includes("google")) {
+  
     speak("गूगल खोलने की कोशिश कर रहा हूँ।");
     window.open("https://www.google.com", "_blank");
     return;
   }
 
-  if (text.includes("यूट्यूब") || text.includes("youtube")) {
+  if (
+    (text.includes("यूट्यूब") || text.includes("youtube")) &&
+    /खोल|open|जाओ|चलाओ/i.test(text)
+  ) {
     speak("यूट्यूब खोलने की कोशिश कर रहा हूँ।");
     window.open("https://www.youtube.com", "_blank");
     return;
   }
+  
 
   const result = calculate(text);
   if (result !== null) {
