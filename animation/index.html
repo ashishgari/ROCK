@@ -875,6 +875,19 @@ document.getElementById("alisImageGenerate").addEventListener("click", function(
 
   status.textContent = "✅ तस्वीर और Prompt तैयार हैं। AI वीडियो API कनेक्शन बाकी है।";
 });
+  document.getElementById("alisGenerateVideo").addEventListener("click", function() {
+  const prompt = document.getElementById("alisVideoPrompt").value.trim();
+  const duration = document.getElementById("alisVideoDuration").value;
+  const ratio = document.getElementById("alisVideoRatio").value;
+  const status = document.getElementById("alisVideoStatus");
+
+  if (!prompt) {
+    status.textContent = "पहले वीडियो का विवरण लिखिए।";
+    return;
+  }
+
+  status.textContent = "वीडियो Prompt तैयार है। API कनेक्शन अगला कदम है।";
+});
   
 </script>
   
