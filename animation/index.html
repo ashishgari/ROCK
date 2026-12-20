@@ -879,10 +879,6 @@ document.getElementById("alisImageGenerate").addEventListener("click", function(
   const prompt = document.getElementById("alisVideoPrompt").value.trim();
   const duration = document.getElementById("alisVideoDuration").value;
   const ratio = document.getElementById("alisVideoRatio").value;
-    const webAppUrl = "YOUR_APPS_SCRIPT_WEB_APP_URL";
-    const maxClipSeconds = 10;
-    const totalSeconds = Number(duration);
-const clipCount = Math.ceil(totalSeconds / maxClipSeconds);
   const status = document.getElementById("alisVideoStatus");
 
   if (!prompt) {
@@ -890,7 +886,32 @@ const clipCount = Math.ceil(totalSeconds / maxClipSeconds);
     return;
   }
 
-  status.textContent = "वीडियो Prompt तैयार है। API कनेक्शन अगला कदम है।";
+  const totalSeconds = Number(duration);
+
+  if (!Number.isFinite(totalSeconds) || totalSeconds <= 0) {
+    status.textContent = "वीडियो की अवधि सही चुनिए।";
+    return;
+  }
+
+  const maxClipSeconds = 10;
+  const clipCount = Math.ceil(totalSeconds / maxClipSeconds);
+  const clipDurations = [];
+  let remainingSeconds = totalSeconds;
+
+  for (let i = 0; i < clipCount; i++) {
+    const seconds = Math.min(maxClipSeconds, remainingSeconds);
+    clipDurations.push(seconds);
+    remainingSeconds -= seconds;
+  }
+
+  const videoJobs = clipDurations.map((seconds, index) => ({
+    prompt: prompt + " (Part " + (index + 1) + " of " + clipCount + ")",
+    seconds: seconds,
+    aspect_ratio: ratio
+  }));
+
+  console.log("ALIS VIDEO PLAN:", videoJobs);
+  status.textContent = "वीडियो की क्लिप योजना तैयार है।";
 });
   
 </script>
