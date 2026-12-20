@@ -42,6 +42,7 @@ canvas{background:#d9efff;width:95%;max-width:600px;border-radius:12px}
 const ALIS_STORY_API = "https://script.google.com/macros/s/AKfycbzDbb_SGoQgiZYPAgH6uejnlK4UD9rRTykqu5uUjkAgI93qZ7wZuzAzH_D7xyLAqodanQ/exec";
 
 let storyAnimationAction = "idle";
+    let alisGeneratedStory = "";
     
 
 async function generateStory(){
@@ -123,6 +124,7 @@ async function generateStory(){
         data.continuation_note || "";
 
       storyText.textContent = allParts.join("");
+      alisGeneratedStory = allParts.join("\n\n");
 
       progress.textContent =
         "✅ " + part + " / " + totalParts +
@@ -799,6 +801,10 @@ style="width:100%;padding:14px;background:#16a34a;color:white;border:0;border-ra
   <textarea id="alisVideoPrompt"
     placeholder="बताइए कैसा वीडियो बनाना है..."
     style="width:95%;height:100px;padding:10px;border-radius:8px;"></textarea>
+  <button id="alisUseStory"
+style="width:100%;padding:12px;background:#16a34a;color:white;border:0;border-radius:8px;margin-top:10px;">
+📖 AI Story से वीडियो बनाओ
+  </button>
 
   <p>वीडियो की अवधि</p>
   <select id="alisVideoDuration" style="width:100%;padding:12px;border-radius:8px;">
@@ -874,6 +880,18 @@ document.getElementById("alisImageGenerate").addEventListener("click", function(
   }
 
   status.textContent = "✅ तस्वीर और Prompt तैयार हैं। AI वीडियो API कनेक्शन बाकी है।";
+});
+  document.getElementById("alisUseStory").addEventListener("click", function() {
+  const status = document.getElementById("alisVideoStatus");
+
+  if (!alisGeneratedStory || !alisGeneratedStory.trim()) {
+    status.textContent = "⚠️ पहले AI Story Generator से कहानी तैयार कीजिए।";
+    return;
+  }
+
+  document.getElementById("alisVideoPrompt").value = alisGeneratedStory;
+
+  status.textContent = "✅ AI की पूरी कहानी Text-to-Video में आ गई है।";
 });
   document.getElementById("alisGenerateVideo").addEventListener("click", function() {
   const prompt = document.getElementById("alisVideoPrompt").value.trim();
