@@ -911,7 +911,13 @@ document.getElementById("alisImageGenerate").addEventListener("click", function(
   }));
 
   console.log("ALIS VIDEO PLAN:", videoJobs);
-  status.textContent = "वीडियो की योजना तैयार है: " + clipCount + " क्लिप (" + clipDurations.join(" + ") + " सेकंड)।";
+  status.style.whiteSpace = "pre-line";
+
+status.textContent =
+  "✅ वीडियो की योजना तैयार है: " + clipCount + " क्लिप\n\n" +
+  videoJobs.map((job, index) =>
+    "क्लिप " + (index + 1) + " (" + job.seconds + " सेकंड):\n" + job.prompt
+  ).join("\n\n");
 });
   
 </script>
