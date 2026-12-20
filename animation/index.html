@@ -880,6 +880,9 @@ document.getElementById("alisImageGenerate").addEventListener("click", function(
   const duration = document.getElementById("alisVideoDuration").value;
   const ratio = document.getElementById("alisVideoRatio").value;
     const webAppUrl = "YOUR_APPS_SCRIPT_WEB_APP_URL";
+    const maxClipSeconds = 10;
+    const totalSeconds = Number(duration);
+const clipCount = Math.ceil(totalSeconds / maxClipSeconds);
   const status = document.getElementById("alisVideoStatus");
 
   if (!prompt) {
