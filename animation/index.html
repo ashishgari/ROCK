@@ -953,12 +953,23 @@ status.textContent = "वीडियो की स्थिति जाँच�
 for (let i = 0; i < 180; i++) {
   await new Promise(resolve => setTimeout(resolve, 2000));
 
-  const checkResponse = await fetch(
+  let checkResponse;
+let checkResult;
+
+try {
+  checkResponse = await fetch(
     "https://alis-ai-video.gariashish61.workers.dev/?video_id=" +
     encodeURIComponent(videoId)
   );
 
-  const checkResult = await checkResponse.json();
+  checkResult = await checkResponse.json();
+
+} catch (error) {
+  status.textContent =
+    "Video Status का Network Connection टूट गया: " +
+    error.message;
+  return;
+}
 
   if (!checkResponse.ok) {
     status.textContent =
