@@ -893,7 +893,8 @@ document.getElementById("alisImageGenerate").addEventListener("click", function(
 
   status.textContent = "✅ AI की पूरी कहानी Text-to-Video में आ गई है।";
 });
-  document.getElementById("alisGenerateVideo").addEventListener("click", function() {
+  
+document.getElementById("alisGenerateVideo").addEventListener("click", async function() {
   const prompt = document.getElementById("alisVideoPrompt").value.trim();
   const duration = document.getElementById("alisVideoDuration").value;
   const ratio = document.getElementById("alisVideoRatio").value;
@@ -904,39 +905,47 @@ document.getElementById("alisImageGenerate").addEventListener("click", function(
     return;
   }
 
-  const totalSeconds = Number(duration);
-
-  if (!Number.isFinite(totalSeconds) || totalSeconds <= 0) {
-    status.textContent = "वीडियो की अवधि सही चुनिए।";
+  if (Number(duration) !== 10) {
+    status.textContent = "अभी केवल 10 सेकंड का वीडियो समर्थित है।";
     return;
   }
 
-  const maxClipSeconds = 10;
-  const clipCount = Math.ceil(totalSeconds / maxClipSeconds);
-  const clipDurations = [];
-  let remainingSeconds = totalSeconds;
-
-  for (let i = 0; i < clipCount; i++) {
-    const seconds = Math.min(maxClipSeconds, remainingSeconds);
-    clipDurations.push(seconds);
-    remainingSeconds -= seconds;
-  }
-
-  const videoJobs = clipDurations.map((seconds, index) => ({
-    prompt: prompt + " (Part " + (index + 1) + " of " + clipCount + ")",
-    seconds: seconds,
-    aspect_ratio: ratio
-  }));
-
-  console.log("ALIS VIDEO PLAN:", videoJobs);
   status.style.whiteSpace = "pre-line";
+  status.textContent = "ALIS Worker से संपर्क कर रहा है...";
 
-status.textContent =
-  "✅ वीडियो की योजना तैयार है: " + clipCount + " क्लिप\n\n" +
-  videoJobs.map((job, index) =>
-    "क्लिप " + (index + 1) + " (" + job.seconds + " सेकंड):\n" + job.prompt
-  ).join("\n\n");
+  try {
+    const response = await fetch(
+      "https://alis-ai-video.gariashish61.workers.dev/",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          prompt: prompt,
+          seconds: 10,
+          aspect_ratio: ratio
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      status.textContent =
+        "वीडियो अनुरोध रोका गया:\n" +
+        (result.error || "HTTP " + response.status);
+      return;
+    }
+
+    status.textContent =
+      "Agnes API का जवाब:\n" + JSON.stringify(result, null, 2);
+
+  } catch (error) {
+    status.textContent = "कनेक्शन में समस्या: " + error.message;
+  }
 });
+                                                              
   
 </script>
   
