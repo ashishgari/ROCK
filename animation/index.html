@@ -996,10 +996,20 @@ try {
     }
 
     const video = document.getElementById("alisVideoOutput");
-    video.src = checkResult.url;
-    video.style.display = "block";
-    status.textContent = "वीडियो तैयार है! 🎉";
-    return;
+
+video.onerror = function() {
+  status.textContent =
+    "वीडियो URL मिला, लेकिन Player वीडियो चला नहीं पाया।";
+};
+
+video.onloadeddata = function() {
+  status.textContent = "वीडियो तैयार है! 🎉";
+};
+
+video.src = checkResult.url;
+video.style.display = "block";
+status.textContent = "वीडियो लोड हो रहा है...";
+return;
   }
 
   if (checkResult.status === "failed") {
