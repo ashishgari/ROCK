@@ -972,6 +972,12 @@ for (let i = 0; i < 180; i++) {
     "\nProgress: " + (checkResult.progress ?? "अज्ञात") + "%";
 
   if (checkResult.status === "completed") {
+    if (!checkResult.url) {
+      status.textContent =
+        "वीडियो तैयार बताया गया, लेकिन Agnes ने Video URL नहीं दिया।";
+      return;
+    }
+
     const video = document.getElementById("alisVideoOutput");
     video.src = checkResult.url;
     video.style.display = "block";
