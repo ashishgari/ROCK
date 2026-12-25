@@ -906,9 +906,15 @@ document.getElementById("alisGenerateVideo").addEventListener("click", async fun
   }
 
   if (Number(duration) !== 10) {
+
     status.textContent = "अभी केवल 10 सेकंड का वीडियो समर्थित है।";
     return;
   }
+  const generateButton = this;
+
+if (generateButton.disabled) return;
+
+generateButton.disabled = true;
 
   status.style.whiteSpace = "pre-line";
   status.textContent = "ALIS Worker से संपर्क कर रहा है...";
@@ -1024,6 +1030,8 @@ status.textContent = "वीडियो बनने में अधिक स
 
 } catch (error) {
   status.textContent = "कनेक्शन में समस्या: " + error.message;
+} finally {
+  generateButton.disabled = false;
 }
 });
   
