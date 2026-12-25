@@ -929,22 +929,71 @@ document.getElementById("alisGenerateVideo").addEventListener("click", async fun
       }
     );
 
-    const result = await response.json();
+    
+const result = await response.json();
 
-    if (!response.ok) {
-      status.textContent =
-        "वीडियो अनुरोध रोका गया:\n" +
-        (result.error || "HTTP " + response.status);
-      return;
-    }
+if (!response.ok) {
+  status.textContent =
+    "वीडियो अनुरोध रोका गया:\n" +
+    (result.error || "HTTP " + response.status);
+  return;
+}
 
+const videoId = result.video_id;
+
+if (!videoId) {
+  status.textContent =
+    "Agnes Response में video_id नहीं मिला:\n" +
+    JSON.stringify(result, null, 2);
+  return;
+}
+
+status.textContent = "वीडियो की स्थिति जाँची जा रही है...";
+
+for (let i = 0; i < 180; i++) {
+  await new Promise(resolve => setTimeout(resolve, 2000));
+
+  const checkResponse = await fetch(
+    "https://alis-ai-video.gariashish61.workers.dev/?video_id=" +
+    encodeURIComponent(videoId)
+  );
+
+  const checkResult = await checkResponse.json();
+
+  if (!checkResponse.ok) {
     status.textContent =
-      "Agnes API का जवाब:\n" + JSON.stringify(result, null, 2);
-
-  } catch (error) {
-    status.textContent = "कनेक्शन में समस्या: " + error.message;
+      "Status जाँचने में समस्या:\n" +
+      JSON.stringify(checkResult, null, 2);
+    return;
   }
+
+  status.textContent =
+    "वीडियो Status: " + checkResult.status +
+    "\nProgress: " + (checkResult.progress ?? "अज्ञात") + "%";
+
+  if (checkResult.status === "completed") {
+    const video = document.getElementById("alisVideoOutput");
+    video.src = checkResult.url;
+    video.style.display = "block";
+    status.textContent = "वीडियो तैयार है! 🎉";
+    return;
+  }
+
+  if (checkResult.status === "failed") {
+    status.textContent =
+      "वीडियो नहीं बन पाया:\n" +
+      JSON.stringify(checkResult.error, null, 2);
+    return;
+  }
+}
+
+status.textContent = "वीडियो बनने में अधिक समय लग रहा है। बाद में Status जाँचें।";
+
+} catch (error) {
+  status.textContent = "कनेक्शन में समस्या: " + error.message;
+}
 });
+  
                                                               
   
 </script>
