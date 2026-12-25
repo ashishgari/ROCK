@@ -966,6 +966,12 @@ for (let i = 0; i < 180; i++) {
       JSON.stringify(checkResult, null, 2);
     return;
   }
+  if (!checkResult || typeof checkResult.status !== "string") {
+  status.textContent =
+    "Agnes से सही Video Status नहीं मिला:\n" +
+    JSON.stringify(checkResult, null, 2);
+  return;
+  }
 
   status.textContent =
     "वीडियो Status: " + checkResult.status +
