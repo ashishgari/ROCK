@@ -985,7 +985,16 @@ try {
     encodeURIComponent(videoId)
   );
 
-  checkResult = await checkResponse.json();
+  const responseText = await checkResponse.text();
+
+try {
+  checkResult = JSON.parse(responseText);
+} catch (parseError) {
+  status.textContent =
+    "Video Status में गलत Response मिला:\n" +
+    responseText.slice(0, 300);
+  return;
+}
 
 } catch (error) {
   status.textContent =
