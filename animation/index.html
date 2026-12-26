@@ -946,7 +946,8 @@ status.textContent = "";
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({
+        signal: AbortSignal.timeout(30000),
+body: JSON.stringify({
   prompt: prompt,
   seconds: 10,
   aspect_ratio: ratio,
@@ -992,7 +993,10 @@ let checkResult;
 try {
   checkResponse = await fetch(
     "https://alis-ai-video.gariashish61.workers.dev/?video_id=" +
-    encodeURIComponent(videoId)
+    encodeURIComponent(videoId),
+    {
+      signal: AbortSignal.timeout(30000)
+    }
   );
 
   const responseText = await checkResponse.text();
@@ -1007,9 +1011,14 @@ try {
 }
 
 } catch (error) {
-  status.textContent =
-    "Video Status का Network Connection टूट गया: " +
-    error.message;
+  if (error.name === "TimeoutError" || error.name === "AbortError") {
+    status.textContent =
+      "⏳ Video Status जाँचने में 30 सेकंड से अधिक समय लगा।";
+  } else {
+    status.textContent =
+      "Video Status का Network Connection टूट गया: " +
+      error.message;
+  }
   return;
 }
 
@@ -1074,7 +1083,13 @@ return;
 status.textContent = "वीडियो बनने में अधिक समय लग रहा है। बाद में Status जाँचें।";
 
 } catch (error) {
-  status.textContent = "कनेक्शन में समस्या: " + error.message;
+  if (error.name === "TimeoutError" || error.name === "AbortError") {
+    status.textContent =
+      "⏳ अनुरोध में 30 सेकंड से अधिक समय लगा। कृपया दोबारा कोशिश करें।";
+  } else {
+    status.textContent =
+      "कनेक्शन में समस्या: " + error.message;
+  }
 } finally {
   generateButton.disabled = false;
     generateButton.textContent = "🎬 Generate Video";
