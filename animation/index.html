@@ -928,10 +928,11 @@ generateButton.disabled = true;
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          prompt: prompt,
-          seconds: 10,
-          aspect_ratio: ratio
-        })
+  prompt: prompt,
+  seconds: 10,
+  aspect_ratio: ratio,
+  demo: true
+})
       }
     );
 
