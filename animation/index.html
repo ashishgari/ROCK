@@ -838,6 +838,13 @@ style="width:100%;padding:12px;background:#16a34a;color:white;border:0;border-ra
   <p id="alisVideoStatus"></p>
   <video id="alisVideoOutput" controls
     style="display:none;width:100%;border-radius:10px;"></video>
+  <a id="alisVideoDownload"
+   href="#"
+   target="_blank"
+   rel="noopener"
+   style="display:none;display:inline-block;margin-top:12px;padding:12px;background:#168cff;color:white;border-radius:8px;text-decoration:none;">
+   ⬇️ वीडियो खोलें / डाउनलोड करें
+  </a>
   
 <script>
 document.getElementById("alisLocalVideo").addEventListener("change", function() {
@@ -846,6 +853,7 @@ document.getElementById("alisLocalVideo").addEventListener("change", function() 
   const status = document.getElementById("alisLocalVideoStatus");
 
   if (file) {
+    document.getElementById("alisVideoDownload").style.display = "none";
     video.src = URL.createObjectURL(file);
     video.style.display = "block";
     status.textContent = "✅ आपका वीडियो ALIS में तैयार है!";
@@ -858,6 +866,7 @@ document.getElementById("alisImageInput").addEventListener("change", function() 
   const status = document.getElementById("alisImageToVideoStatus")
 
   if (file) {
+    document.getElementById("alisVideoDownload").style.display = "none";
     preview.src = URL.createObjectURL(file);
     preview.style.display = "block";
     status.textContent = "✅ तस्वीर ALIS में तैयार है!";
@@ -1021,6 +1030,10 @@ video.onloadeddata = function() {
 };
 
 video.src = checkResult.url;
+    const downloadLink = document.getElementById("alisVideoDownload");
+downloadLink.href = checkResult.url;
+downloadLink.download = "ALIS-Video.mp4";
+downloadLink.style.display = "inline-block";
 video.style.display = "block";
 status.textContent = "वीडियो लोड हो रहा है...";
 return;
