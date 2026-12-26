@@ -924,6 +924,7 @@ document.getElementById("alisGenerateVideo").addEventListener("click", async fun
 if (generateButton.disabled) return;
 
 generateButton.disabled = true;
+  generateButton.textContent = "⏳ वीडियो अनुरोध चल रहा है...";
   const oldVideo = document.getElementById("alisVideoOutput");
 oldVideo.pause();
 oldVideo.removeAttribute("src");
@@ -1076,6 +1077,7 @@ status.textContent = "वीडियो बनने में अधिक स
   status.textContent = "कनेक्शन में समस्या: " + error.message;
 } finally {
   generateButton.disabled = false;
+    generateButton.textContent = "🎬 Generate Video";
 }
 });
   
