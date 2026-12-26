@@ -924,7 +924,16 @@ document.getElementById("alisGenerateVideo").addEventListener("click", async fun
 if (generateButton.disabled) return;
 
 generateButton.disabled = true;
+  const oldVideo = document.getElementById("alisVideoOutput");
+oldVideo.pause();
+oldVideo.removeAttribute("src");
+oldVideo.load();
+oldVideo.style.display = "none";
 
+const oldDownload = document.getElementById("alisVideoDownload");
+oldDownload.removeAttribute("href");
+oldDownload.style.display = "none";
+status.textContent = "";
   status.style.whiteSpace = "pre-line";
   status.textContent = "ALIS Worker से संपर्क कर रहा है...";
 
