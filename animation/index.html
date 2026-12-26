@@ -1007,9 +1007,14 @@ try {
   return;
   }
 
-  status.textContent =
-    "वीडियो Status: " + checkResult.status +
-    "\nProgress: " + (checkResult.progress ?? "अज्ञात") + "%";
+  const progressText =
+  typeof checkResult.progress === "number"
+    ? checkResult.progress + "%"
+    : "अभी उपलब्ध नहीं";
+
+status.textContent =
+  "वीडियो Status: " + checkResult.status +
+  "\nProgress: " + progressText;
 
   if (checkResult.status === "completed") {
     if (!checkResult.url) {
