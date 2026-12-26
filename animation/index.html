@@ -934,7 +934,7 @@ generateButton.disabled = true;
   demo: true
 })
       }
-    );
+    ); 
 
     
 const result = await response.json();
@@ -954,6 +954,13 @@ if (!videoId) {
     JSON.stringify(result, null, 2);
   return;
 }
+    if (result.demo === true) {
+  status.textContent =
+    "ALIS Demo Test सफल!\n" +
+    "Demo Video ID: " + videoId +
+    "\nAgnes API कॉल नहीं हुई। कोई भुगतान नहीं हुआ।";
+  return;
+    }
 
 status.textContent = "वीडियो की स्थिति जाँची जा रही है...";
 
