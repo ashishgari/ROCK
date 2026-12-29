@@ -403,6 +403,7 @@ script.src = ALIS_API_URL +
   script.onerror = function() {
     answerBox.textContent = "ALIS इंटरनेट से नहीं जुड़ पाया।";
     alisText.textContent = "इंटरनेट से जुड़ने में समस्या हुई।";
+    alisProcessing = false;
   };
 
   document.body.appendChild(script);
