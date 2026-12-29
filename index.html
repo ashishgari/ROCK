@@ -310,12 +310,14 @@ const orb = document.getElementById("alisOrb");
   return null;
   }
   function askAlisAI(question, audioOnly) {
+    
     alisProcessing = true;
 if (listening) recognition.stop();
   const callbackName = "alisCallback";
     console.log("ALIS callback तैयार है");
 
   window.alisCallback = function(data) {
+    console.log("ALIS CALLBACK चला:", data);
     const currentQuestion = question;
     if (listening) recognition.stop();
     alisProcessing = true;
