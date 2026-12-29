@@ -390,9 +390,14 @@ if (audioOnly) {
   return;
   }
   const script = document.createElement("script");
-  script.src = ALIS_API_URL +
-    "?question=" + encodeURIComponent(question) +
-    "&callback=" + callbackName;
+  
+script.src = ALIS_API_URL +
+  "?question=" + encodeURIComponent(question) +
+  "&history=" + encodeURIComponent(
+    JSON.stringify(alisChatHistory.slice(-10))
+  ) +
+  "&callback=" + callbackName;
+    
 
   script.onerror = function() {
     answerBox.textContent = "ALIS इंटरनेट से नहीं जुड़ पाया।";
