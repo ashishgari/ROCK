@@ -336,6 +336,7 @@ saveAlisChatHistory();
       "&callback=alisAudioCallback";
 
     document.body.appendChild(audioScript);
+    
   };
 
   window.alisAudioCallback = function(data) {
@@ -406,7 +407,8 @@ script.src = ALIS_API_URL +
     alisText.textContent = "इंटरनेट से जुड़ने में समस्या हुई।";
     alisProcessing = false;
   };
-
+console.log("ALIS Request URL:", script.src);
+console.log("ALIS Script जोड़ रहा है");
   document.body.appendChild(script);
   }
    
