@@ -315,12 +315,13 @@ if (listening) recognition.stop();
   const callbackName = "alisCallback";
 
   window.alisCallback = function(data) {
+    const currentQuestion = question;
     if (listening) recognition.stop();
     alisProcessing = true;
     const answer = data.answer || "अभी जवाब नहीं मिला।";
     
 alisChatHistory.push(
-  { role: "user", text: question },
+  { role: "user", text: currentQuestion },
   { role: "assistant", text: answer }
 );
 saveAlisChatHistory();
