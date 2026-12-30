@@ -392,9 +392,6 @@ if (audioOnly) {
   
 script.src = ALIS_API_URL +
   "?question=" + encodeURIComponent(question) +
-  "&history=" + encodeURIComponent(
-    JSON.stringify(alisChatHistory.slice(-10))
-  ) +
   "&callback=" + callbackName;
     
 
