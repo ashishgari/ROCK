@@ -405,6 +405,7 @@ script.src = ALIS_API_URL +
     
 
   script.onerror = function() {
+    console.log("ALIS SCRIPT LOAD ERROR");
     answerBox.textContent = "ALIS इंटरनेट से नहीं जुड़ पाया।";
     alisText.textContent = "इंटरनेट से जुड़ने में समस्या हुई।";
     alisProcessing = false;
