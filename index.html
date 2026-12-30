@@ -318,7 +318,6 @@ if (listening) recognition.stop();
 
   window.alisCallback = function(data) {
     console.log("ALIS CALLBACK चला:", data);
-    const currentQuestion = question;
     if (listening) recognition.stop();
     alisProcessing = true;
     const answer = data.answer || "अभी जवाब नहीं मिला।";
@@ -399,7 +398,6 @@ script.src = ALIS_API_URL +
     console.log("ALIS SCRIPT LOAD ERROR");
     answerBox.textContent = "ALIS इंटरनेट से नहीं जुड़ पाया।";
     alisText.textContent = "इंटरनेट से जुड़ने में समस्या हुई।";
-    alisProcessing = false;
   };
 console.log("ALIS Request URL:", script.src);
 console.log("ALIS Script जोड़ रहा है");
