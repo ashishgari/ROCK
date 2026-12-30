@@ -309,6 +309,29 @@ const orb = document.getElementById("alisOrb");
 
   return null;
   }
+  let alisChatHistory = [];
+
+function loadAlisChatHistory() {
+  try {
+    alisChatHistory = JSON.parse(
+      localStorage.getItem("ALIS_CHAT_HISTORY") || "[]"
+    );
+    if (!Array.isArray(alisChatHistory)) {
+      alisChatHistory = [];
+    }
+  } catch (e) {
+    alisChatHistory = [];
+  }
+}
+
+function saveAlisChatHistory() {
+  localStorage.setItem(
+    "ALIS_CHAT_HISTORY",
+    JSON.stringify(alisChatHistory.slice(-20))
+  );
+}
+
+loadAlisChatHistory();
   function askAlisAI(question, audioOnly) {
     
     alisProcessing = true;
@@ -320,6 +343,12 @@ if (listening) recognition.stop();
     if (listening) recognition.stop();
     alisProcessing = true;
     const answer = data.answer || "अभी जवाब नहीं मिला।";
+    alisChatHistory.push(
+  { role: "user", text: question },
+  { role: "assistant", text: answer }
+);
+
+saveAlisChatHistory();
     
     answerBox.textContent = answer;
     alisText.textContent = answer;
@@ -390,6 +419,9 @@ if (audioOnly) {
   
 script.src = ALIS_API_URL +
   "?question=" + encodeURIComponent(question) +
+  "&history=" + encodeURIComponent(
+    JSON.stringify(alisChatHistory.slice(-10))
+  ) +
   "&callback=" + callbackName;
     
 
