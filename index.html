@@ -314,10 +314,9 @@ const orb = document.getElementById("alisOrb");
     alisProcessing = true;
 if (listening) recognition.stop();
   const callbackName = "alisCallback";
-    console.log("ALIS callback तैयार है");
+    
 
   window.alisCallback = function(data) {
-    console.log("ALIS CALLBACK चला:", data);
     if (listening) recognition.stop();
     alisProcessing = true;
     const answer = data.answer || "अभी जवाब नहीं मिला।";
@@ -395,12 +394,9 @@ script.src = ALIS_API_URL +
     
 
   script.onerror = function() {
-    console.log("ALIS SCRIPT LOAD ERROR");
     answerBox.textContent = "ALIS इंटरनेट से नहीं जुड़ पाया।";
     alisText.textContent = "इंटरनेट से जुड़ने में समस्या हुई।";
   };
-console.log("ALIS Request URL:", script.src);
-console.log("ALIS Script जोड़ रहा है");
   document.body.appendChild(script);
   }
    
