@@ -423,7 +423,9 @@ script.src = ALIS_API_URL +
     JSON.stringify(alisChatHistory.slice(-10))
   ) +
   "&callback=" + callbackName;
-    
+    script.onload = function() {
+  answerBox.textContent = "Script लोड हुई।";
+};
 
   script.onerror = function() {
     answerBox.textContent = "ALIS इंटरनेट से नहीं जुड़ पाया।";
