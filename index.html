@@ -320,18 +320,7 @@ function loadAlisChatHistory() {
       alisChatHistory = [];
     }
   } catch (e) {
-    alisChatHistory = [];
-  }
-}
-
-function saveAlisChatHistory() {
-  localStorage.setItem(
-    "ALIS_CHAT_HISTORY",
-    JSON.stringify(alisChatHistory.slice(-20))
-  );
-}
-
-loadAlisChatHistory();
+    
   function askAlisAI(question, audioOnly) {
     
     alisProcessing = true;
@@ -343,12 +332,7 @@ if (listening) recognition.stop();
     if (listening) recognition.stop();
     alisProcessing = true;
     const answer = data.answer || "अभी जवाब नहीं मिला।";
-    alisChatHistory.push(
-  { role: "user", text: question },
-  { role: "assistant", text: answer }
-);
-
-saveAlisChatHistory();
+    
     
     answerBox.textContent = answer;
     alisText.textContent = answer;
@@ -416,12 +400,8 @@ if (audioOnly) {
   return;
   }
   const script = document.createElement("script");
-  
 script.src = ALIS_API_URL +
   "?question=" + encodeURIComponent(question) +
-  "&history=" + encodeURIComponent(
-    JSON.stringify(alisChatHistory.slice(-10))
-  ) +
   "&callback=" + callbackName;
     script.onload = function() {
   answerBox.textContent = "Script लोड हुई।";
