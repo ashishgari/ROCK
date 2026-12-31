@@ -309,16 +309,7 @@ const orb = document.getElementById("alisOrb");
 
   return null;
   }
-  let alisChatHistory = [];
-
-function loadAlisChatHistory() {
-  try {
-    alisChatHistory = JSON.parse(
-      localStorage.getItem("ALIS_CHAT_HISTORY") || "[]"
-    );
-    if (!Array.isArray(alisChatHistory)) {
-      alisChatHistory = [];
-    }
+  
   } catch (e) {
     
   function askAlisAI(question, audioOnly) {
